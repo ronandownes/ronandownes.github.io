@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ronan Downes | Mathematics, Data & Projects</title>
+  <title>Well Connected Maths | Ronan Downes</title>
   <meta name="description" content="Ronan Downes — mathematics educator, data analyst and project builder. Practical work in education, data analysis, energy and technology.">
   <style>
     :root{--ink:#17202a;--muted:#5f6b76;--line:#e5e7eb;--paper:#fff;--wash:#f6f7f9;--accent:#1f5a7a}
@@ -14,14 +14,49 @@
     section{padding:54px 0;border-bottom:1px solid var(--line)} h2{font-size:2rem;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
     .card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--wash)} .card h3{margin-top:0}.tag{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
     footer{padding:36px 0 60px;color:var(--muted);font-size:.95rem}
+  
+    .skip{position:absolute;left:1rem;top:-5rem;background:#fff;padding:.7rem;z-index:3}.skip:focus{top:1rem}
+    nav{flex-wrap:wrap;gap:12px 22px}nav a:hover{text-decoration:underline}
+    a:focus-visible{outline:3px solid #2563a5;outline-offset:4px}
+    .education{padding:42px 0 36px}.brand{display:flex;align-items:center;gap:15px}.brand svg{width:48px;height:48px;flex:none}.brand h1{font-size:clamp(2rem,6vw,3.7rem);letter-spacing:-.045em;line-height:1.1;margin:0}.lead{font-size:1.12rem;color:var(--muted);margin:10px 0 28px}
+    .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+    .resource{display:flex;flex-direction:column;gap:7px;min-height:120px;border:1px solid var(--line);border-left:5px solid #858585;border-radius:9px;padding:16px 18px;background:#fff;text-decoration:none;color:var(--ink)}
+    .resource:hover{background:#f3f7fc;border-color:#819bb8}.resource strong{font-size:1.18rem;line-height:1.25}.resource small{font-size:.94rem;color:var(--muted);line-height:1.4}.resource .go{margin-top:auto;color:#1f5a7a;font-weight:650;font-size:.9rem}
+    .resource.blue{border-left-color:#2D7DD2}.resource.green{border-left-color:#3FAE49}.resource.red{border-left-color:#E63329}.resource.black{border-left-color:#1a1a1a}
+    .education h2{font-size:1.35rem;margin:30px 0 12px}.curriculum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.curriculum a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--ink);text-decoration:none;font-weight:650}.curriculum a:hover{background:var(--wash)}.curriculum small{display:block;font-weight:400;color:var(--muted)}
+    .planned{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.95rem}.hero{padding:45px 0 30px}.hero h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:0}.hero p{font-size:1rem}
+    @media(max-width:480px){.wrap{padding:0 16px}.education{padding-top:28px}.brand svg{width:38px;height:38px}nav{font-size:.92rem}}
+
   </style>
 </head>
 <body>
+  <a class="skip" href="#education">Skip to educational resources</a>
   <div class="wrap">
-    <nav><a href="publications.html">Publications</a><a href="#projects">Projects</a><a href="#learning">Learning</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#education">Home</a><a href="#curriculum">Learning outcomes</a><a href="publications.html">Publications</a><a href="#projects">Projects</a><a href="#learning">Learning</a><a href="#about">About</a></nav>
+    <main id="education" class="education">
+      <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#E63329"/><circle cx="33" cy="7" r="5.5" fill="#3FAE49"/><circle cx="7" cy="33" r="5.5" fill="#2D7DD2"/><circle cx="33" cy="33" r="5.5" fill="#1A1A1A"/><circle cx="20" cy="20" r="5.5" fill="#858585"/></svg><h1>Well Connected Maths</h1></div>
+      <p class="lead">Revisit. Connect. Extend.</p>
+      <div class="resource-grid"><a class="resource blue" href="book/"><strong>Book</strong><small>Read, explore and learn mathematics.</small><span class="go">Open →</span></a>
+<a class="resource green" href="apps/"><strong>Apps</strong><small>Interactive mathematical activities.</small><span class="go">Open →</span></a>
+<a class="resource black" href="calculator/"><strong>Calculator</strong><small>Explore scientific calculator methods.</small><span class="go">Open →</span></a>
+<a class="resource red" href="pastpapers/"><strong>Past Papers</strong><small>Practise with examination questions and marking schemes.</small><span class="go">Open →</span></a>
+<a class="resource grey" href="ft/"><strong>Formulae and Tables</strong><small>The examination reference booklet.</small><span class="go">Open →</span></a>
+<a class="resource blue" href="formulas/"><strong>Formulas</strong><small>An expanded mathematical formula reference.</small><span class="go">Open →</span></a>
+<a class="resource green" href="apps/apps/expansion-worksheets/"><strong>Worksheets</strong><small>Practice materials for algebraic expansion.</small><span class="go">Open →</span></a>
+<a class="resource black" href="https://www.desmos.com/calculator"><strong>Desmos</strong><small>Explore graphs and functions.</small><span class="go">Open →</span></a></div>
+      <h2 id="curriculum">Mathematics learning outcomes</h2>
+      <div class="curriculum"><a href="book/jc-learning-outcomes-appendix.html">Junior Cycle<small>Ordinary and Higher Level · Book reference</small></a>
+<a href="book/lc-ol-introduction.html">Leaving Certificate — Ordinary<small>Ordinary Level only · Book reference</small></a>
+<a href="book/lc-hl-introduction.html">Leaving Certificate — Higher<small>Includes Ordinary Level · Book reference</small></a>
+<a href="book/lc-fl-learning-outcomes-appendix.html">Leaving Certificate — Foundation<small>Foundation Level only · Book reference</small></a></div>
+      <p><a href="specs/">Curriculum specifications and reference documents</a></p>
+      <h2>In development</h2>
+      <div class="planned"><span>Mathematics workbook</span><span>Science book</span><span>Science CBAs</span><span>Physics book</span></div>
+    </main>
+
     <header class="hero">
       <div class="eyebrow">Mathematics · Data Analysis · Education</div>
-      <h1>Ronan Downes</h1>
+      <h2>Ronan Downes</h2>
       <p>I use mathematics, data and technology to investigate practical questions, build useful tools and explain what I learn clearly.</p>
     </header>
 
