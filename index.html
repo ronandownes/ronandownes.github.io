@@ -106,7 +106,7 @@
           </div></td>
         </tr>
         <tr id="books">
-          <th scope="row">Books<small>Read online</small></th>
+          <th scope="row">Books<small>Read online or download</small></th>
           <td><div class="link-list book-links">
             <a class="book-link" href="/book/" target="_blank" rel="noopener noreferrer">
               <img src="/book/external/well-connected-maths-cover.webp" alt="Well Connected Mathematics book cover" width="40" height="54" loading="lazy">
@@ -116,6 +116,7 @@
               <img src="/assets/physics-book-cover.webp" alt="Well Connected Physics book cover" width="40" height="54" loading="lazy">
               <span>Physics Book</span>
             </a>
+            <a id="physics-pdf" class="book-source" href="/physicsbook/#formats" target="_blank" rel="noopener noreferrer">Physics PDF (check availability)</a>
             <a class="book-source" href="https://github.com/ronandownes/physicsbook/blob/main/source/main.ptx" target="_blank" rel="noopener noreferrer">PreTeXt source · main.ptx</a>
           </div></td>
         </tr>
@@ -159,5 +160,18 @@
     </table>
   </main>
   <footer><div class="shell">Well Connected · Ronan Downes</div></footer>
+<script>
+  (() => {
+    const link = document.getElementById('physics-pdf');
+    const pdf = '/physicsbook/downloads/well-connected-physics.pdf';
+    fetch(pdf, {method:'HEAD', cache:'no-cache'}).then(response => {
+      if (response.ok && (response.headers.get('content-type') || '').includes('application/pdf')) {
+        link.href = pdf;
+        link.download = 'well-connected-physics.pdf';
+        link.textContent = 'Physics · Download PDF';
+      }
+    }).catch(() => {});
+  })();
+</script>
 </body>
 </html>
