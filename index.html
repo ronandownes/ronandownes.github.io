@@ -83,6 +83,9 @@
       left: 0;
       z-index: 15;
       width: min(340px, calc(100vw - 32px));
+      max-height: min(70vh, 590px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 10px;
       display: grid;
       gap: 3px;
@@ -110,7 +113,7 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding: 70px 0 64px;
+      padding: 44px 0 42px;
       color: #f5fbfb;
       background: var(--navy);
       border-radius: 0 0 30px 30px;
@@ -120,7 +123,7 @@
     .hero::after { width: 270px; height: 270px; right: 8%; bottom: -220px; background: rgba(63, 174, 73, .13); }
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(310px, .75fr); align-items: center; gap: clamp(32px, 7vw, 95px); }
     .eyebrow { margin: 0 0 13px; color: #a9d8db; font-size: .8rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
-    .hero h1 { max-width: 720px; margin: 0; font-size: clamp(2.7rem, 6vw, 5.25rem); letter-spacing: -.055em; line-height: 1.02; }
+    .hero h1 { max-width: 720px; margin: 0; font-size: clamp(2.4rem, 4.7vw, 4.6rem); letter-spacing: -.055em; line-height: 1.02; }
     .hero-copy > p:not(.eyebrow) { max-width: 640px; margin: 22px 0 28px; color: #d4e2e4; font-size: clamp(1.05rem, 1.7vw, 1.2rem); }
     .actions { display: flex; flex-wrap: wrap; gap: 11px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; padding: 11px 17px; border-radius: 10px; text-decoration: none; font-weight: 720; }
@@ -198,9 +201,9 @@
       .main-nav > a, .dropdown > summary { padding: 8px 7px; font-size: .82rem; }
       .dropdown-panel { top: calc(100% + 6px); }
       .dropdown:nth-of-type(n+3) .dropdown-panel { left: auto; right: 0; }
-      .hero { padding: 47px 0 38px; border-radius: 0 0 21px 21px; }
+      .hero { padding: 32px 0 28px; border-radius: 0 0 21px 21px; }
       .hero-layout { grid-template-columns: 1fr; gap: 27px; }
-      .hero h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .hero h1 { font-size: clamp(2.25rem, 10.5vw, 3.5rem); }
       .featured { padding: 16px; }
       .section { padding: 42px 0; }
       .section-head { display: block; }
@@ -240,10 +243,14 @@
         <details class="dropdown">
           <summary>Specs</summary>
           <div class="dropdown-panel">
-            <a href="/lojcmaths/">Junior Cycle Mathematics Outcomes<span>Ordinary and Higher Level</span></a>
-            <a href="/lolcolmaths/">Leaving Certificate Mathematics · Ordinary Level<span>Version 6 PDF and editable source; includes GT1–GT4</span></a>
-            <a href="https://curriculumonline.ie/senior-cycle/senior-cycle-subjects/physics/">Leaving Certificate Physics<span>Official specification and assessment guidance</span></a>
-            <a href="/specs/">Specifications Library<span>Curriculum and reference documents</span></a>
+            <p class="menu-kicker">My quick guides</p>
+            <a href="/lojcmaths/">My Junior Cycle Mathematics<span>Ordinary and Higher Level · copyable outcomes</span></a>
+            <a href="/specs/my-learning-outcomes.html#lc-maths-ol">My Leaving Certificate Mathematics<span>Ordinary · Higher (includes OL) · Foundation</span></a>
+            <a href="/specs/my-learning-outcomes.html#lc-physics">My Physics<span>Version 5 · searchable, copyable outcomes</span></a>
+            <a href="/specs/my-learning-outcomes.html">My Learning Outcomes<span>Maths, Physics, Science, Applied Maths and Computer Science</span></a>
+            <p class="menu-kicker">Official originals</p>
+            <a href="https://curriculumonline.ie/senior-cycle/senior-cycle-subjects/physics/">Leaving Certificate Physics · Original<span>Official specification and assessment guidance</span></a>
+            <a href="/specs/">Original Specifications Library<span>Official PDFs and reference documents</span></a>
           </div>
         </details>
         <details class="dropdown">
