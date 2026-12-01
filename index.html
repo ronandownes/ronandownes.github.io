@@ -3,225 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ronan Downes | Mathematics, Teaching and Tools</title>
-  <meta name="description" content="Mathematics books, curriculum references, classroom resources, interactive tools and projects by Ronan Downes.">
+  <title>Ronan Downes | Well Connected</title>
+  <meta name="description" content="Books, schemes of work, learning outcomes, teaching resources and tools by Ronan Downes.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     :root {
       color-scheme: light;
-      --ink: #142a35;
-      --muted: #596c76;
-      --paper: #f5f8f8;
-      --card: #ffffff;
-      --line: #dce5e7;
-      --navy: #102c3a;
-      --blue: #2d7dd2;
-      --green: #3fae49;
-      --red: #e63329;
-      --grey: #858585;
-      --radius: 18px;
-      --shadow: 0 12px 32px rgba(20, 42, 53, .08);
+      --ink: #1b2c35;
+      --muted: #62727a;
+      --line: #e0e6e8;
+      --link: #205a72;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #78b9ff; outline-offset: 4px; border-radius: 5px; }
-    .skip { position: absolute; top: -5rem; left: 1rem; z-index: 20; padding: .7rem 1rem; background: white; border-radius: 8px; }
-    .skip:focus { top: 1rem; }
-    .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(248, 251, 250, .96);
-      border-bottom: 1px solid rgba(20, 42, 53, .09);
-      backdrop-filter: blur(14px);
-    }
-    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; flex: none; text-decoration: none; font-weight: 780; letter-spacing: -.025em; font-size: 1.08rem; }
-    .brand svg { width: 35px; height: 35px; }
-    .main-nav { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
-    .main-nav > a, .dropdown > summary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      color: #233d49;
-      text-decoration: none;
-      font-weight: 650;
-      font-size: .92rem;
-      white-space: nowrap;
-      border-radius: 9px;
-      cursor: pointer;
-      list-style: none;
-    }
-    .main-nav > a:hover, .dropdown > summary:hover, .dropdown[open] > summary { background: #eaf1f2; }
-    .dropdown { position: relative; }
-    .dropdown > summary::-webkit-details-marker { display: none; }
-    .dropdown > summary::after {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-right: 1.7px solid currentColor;
-      border-bottom: 1.7px solid currentColor;
-      transform: rotate(45deg) translateY(-2px);
-      transition: transform .16s ease;
-    }
-    .dropdown[open] > summary::after { transform: rotate(225deg) translate(-1px, -1px); }
-    .dropdown-panel {
-      position: absolute;
-      top: calc(100% + 9px);
-      left: 0;
-      z-index: 15;
-      width: min(340px, calc(100vw - 32px));
-      max-height: min(70vh, 590px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 10px;
-      display: grid;
-      gap: 3px;
       background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    .dropdown.align-right .dropdown-panel { left: auto; right: 0; }
-    .dropdown-panel a {
-      display: block;
-      padding: 10px 11px;
-      text-decoration: none;
-      border-radius: 9px;
-      font-weight: 650;
-      line-height: 1.35;
-    }
-    .dropdown-panel a:hover { background: #f0f5f5; }
-    .dropdown-panel a span { display: block; margin-top: 3px; color: var(--muted); font-size: .83rem; font-weight: 450; }
-    .menu-note { margin: 3px 4px 7px; padding: 12px; color: var(--muted); background: #f3f7f7; border-radius: 10px; font-size: .9rem; }
-    .menu-note strong { display: block; margin-bottom: 3px; color: var(--ink); }
-    .menu-kicker { margin: 2px 11px 1px; color: #77868d; font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
-
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: 44px 0 42px;
-      color: #f5fbfb;
-      background: var(--navy);
-      border-radius: 0 0 30px 30px;
-    }
-    .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-    .hero::before { width: 520px; height: 520px; right: -170px; top: -265px; border: 1px solid rgba(140, 202, 207, .25); box-shadow: 0 0 0 45px rgba(140, 202, 207, .035), 0 0 0 95px rgba(140, 202, 207, .025); }
-    .hero::after { width: 270px; height: 270px; right: 8%; bottom: -220px; background: rgba(63, 174, 73, .13); }
-    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(310px, .75fr); align-items: center; gap: clamp(32px, 7vw, 95px); }
-    .eyebrow { margin: 0 0 13px; color: #a9d8db; font-size: .8rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
-    .hero h1 { max-width: 720px; margin: 0; font-size: clamp(2.4rem, 4.7vw, 4.6rem); letter-spacing: -.055em; line-height: 1.02; }
-    .hero-copy > p:not(.eyebrow) { max-width: 640px; margin: 22px 0 28px; color: #d4e2e4; font-size: clamp(1.05rem, 1.7vw, 1.2rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; padding: 11px 17px; border-radius: 10px; text-decoration: none; font-weight: 720; }
-    .button.primary { color: #102c3a; background: #c9eff0; }
-    .button.primary:hover { background: #e0fbfb; }
-    .button.secondary { color: #eff8f8; border: 1px solid rgba(231, 245, 245, .4); }
-    .button.secondary:hover { background: rgba(255,255,255,.09); }
-    .featured {
-      padding: 21px;
-      color: var(--ink);
-      background: rgba(255,255,255,.97);
-      border-radius: 18px;
-      box-shadow: 0 22px 60px rgba(0,0,0,.2);
-    }
-    .featured .eyebrow { margin-bottom: 12px; color: #53717b; }
-    .feature-link { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 12px; padding: 13px 10px; text-decoration: none; border-top: 1px solid var(--line); border-radius: 9px; }
-    .feature-link:hover { background: #f1f7f7; }
-    .feature-link strong { display: block; font-size: 1rem; line-height: 1.3; }
-    .feature-link small { display: block; margin-top: 4px; color: var(--muted); font-size: .84rem; line-height: 1.4; }
-    .level-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; font-size: .75rem; font-weight: 800; letter-spacing: .04em; }
-    .level-mark.jc { color: #174e76; background: #dceeff; }
-    .level-mark.ol { color: #225d34; background: #e0f3e3; }
-
-    main { padding-bottom: 35px; }
-    .section { padding: 58px 0; border-bottom: 1px solid #dfe7e7; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
-    .section-head p { margin: 0 0 4px; color: #53717b; font-size: .77rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.45rem); letter-spacing: -.035em; line-height: 1.15; }
-    .section-head .intro { max-width: 450px; color: var(--muted); font-size: .98rem; }
-    .collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-    .collection-card { min-width: 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 15px; box-shadow: 0 5px 16px rgba(20,42,53,.035); }
-    .collection-card.green { border-top-color: var(--green); }
-    .collection-card.red { border-top-color: var(--red); }
-    .collection-card.grey { border-top-color: var(--grey); }
-    .collection-card h3 { margin: 0 0 9px; font-size: 1.2rem; letter-spacing: -.02em; }
-    .collection-card > p { min-height: 48px; margin: 0 0 14px; color: var(--muted); font-size: .94rem; }
-    .collection-links { display: grid; gap: 2px; }
-    .collection-links a { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; color: #205a75; text-decoration: none; font-weight: 670; border-top: 1px solid #edf1f1; }
-    .collection-links a:hover { color: #103c53; text-decoration: underline; text-underline-offset: 3px; }
-    .status { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 5px 9px; color: #566a72; background: #eef2f2; border-radius: 999px; font-size: .8rem; font-weight: 700; }
-    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7d969c; }
-
-    .curriculum-band { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 34px; align-items: center; padding: 28px; background: #eaf3f3; border: 1px solid #d4e4e5; border-radius: var(--radius); }
-    .curriculum-band h2 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); }
-    .curriculum-band p { margin: 10px 0 0; color: var(--muted); }
-    .curriculum-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .curriculum-links a { padding: 12px 14px; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid #dce8e8; border-radius: 11px; font-weight: 680; }
-    .curriculum-links a:hover { border-color: #9ebfc3; }
-    .curriculum-links small { display: block; margin-top: 3px; color: var(--muted); font-weight: 450; font-size: .82rem; }
-
-    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-    .project-card { padding: 19px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
-    .project-card .tag { margin: 0 0 7px; color: #55727c; font-size: .74rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
-    .project-card h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.3; }
-    .project-card h3 a { text-decoration-color: #9db8c0; text-underline-offset: 3px; }
-    .project-card p { margin: 0; color: var(--muted); font-size: .94rem; }
-    .plain-copy { max-width: 800px; color: var(--muted); font-size: 1.03rem; }
-    .planned { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
-    .planned span { padding: 7px 11px; color: #52666f; background: #e9eeee; border-radius: 999px; font-size: .88rem; }
-    footer { padding: 26px 0 42px; color: #60737c; font-size: .9rem; }
-    footer .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 22px; }
-    footer a { color: #205a75; }
-
-    @media (max-width: 900px) {
-      .header-inner { align-items: flex-start; flex-direction: column; gap: 6px; padding: 14px 0 10px; }
-      .main-nav { justify-content: flex-start; }
-      .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 28px; }
-      .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .shell { width: min(100% - 28px, 1160px); }
-      .header-inner { gap: 7px; }
-      .main-nav { gap: 2px; }
-      .main-nav > a, .dropdown > summary { padding: 8px 7px; font-size: .82rem; }
-      .dropdown-panel { top: calc(100% + 6px); }
-      .dropdown:nth-of-type(n+3) .dropdown-panel { left: auto; right: 0; }
-      .hero { padding: 32px 0 28px; border-radius: 0 0 21px 21px; }
-      .hero-layout { grid-template-columns: 1fr; gap: 27px; }
-      .hero h1 { font-size: clamp(2.25rem, 10.5vw, 3.5rem); }
-      .featured { padding: 16px; }
-      .section { padding: 42px 0; }
-      .section-head { display: block; }
-      .section-head .intro { margin-top: 10px; }
-      .collection-grid, .project-grid { grid-template-columns: 1fr; }
-      .collection-card > p { min-height: 0; }
-      .curriculum-band { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
-      .curriculum-links { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+    a { color: var(--link); }
+    a:focus-visible { outline: 3px solid #78b9ff; outline-offset: 3px; border-radius: 2px; }
+    .shell { width: min(1060px, calc(100% - 36px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 68px; display: flex; align-items: center; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-size: 1.02rem; font-weight: 720; }
+    .brand svg { width: 29px; height: 29px; flex: none; }
+    .owner { margin-left: auto; color: var(--muted); font-size: .88rem; }
+    main { padding: 38px 0 58px; }
+    h1 { margin: 0; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.035em; font-weight: 700; }
+    .lede { margin: 7px 0 26px; color: var(--muted); font-size: .97rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 1px solid var(--ink); }
+    thead th { padding: 9px 12px 10px; color: var(--muted); text-align: left; font-size: .73rem; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
+    thead th:first-child { width: 190px; }
+    tbody tr { border-top: 1px solid var(--line); }
+    tbody th, tbody td { padding: 16px 12px; text-align: left; vertical-align: middle; }
+    tbody th { font-size: .96rem; font-weight: 690; line-height: 1.32; }
+    tbody th small { display: block; margin-top: 4px; color: var(--muted); font-size: .81rem; font-weight: 430; }
+    .link-list { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 18px; }
+    .link-list a { text-decoration: underline; text-decoration-color: #b7c9cf; text-underline-offset: 3px; }
+    .link-list a:hover { color: #123d51; text-decoration-color: currentColor; }
+    .book-links { gap: 18px 24px; }
+    .book-link { display: inline-flex; align-items: center; gap: 9px; color: var(--ink) !important; text-decoration: none !important; }
+    .book-link img { display: block; width: 40px; height: 54px; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .book-link span { font-weight: 660; }
+    .book-link:hover span { text-decoration: underline; text-underline-offset: 3px; }
+    .book-source { color: var(--muted) !important; font-size: .85rem; }
+    footer { padding: 18px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 28px, 1060px); }
+      main { padding-top: 30px; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      table, tbody, tr, tbody th, tbody td { display: block; width: 100%; }
+      tbody tr { padding: 13px 0 14px; }
+      tbody th { padding: 0 2px 5px; }
+      tbody td { padding: 4px 2px 0; }
+      .link-list { gap: 6px 15px; }
+      .owner { font-size: .82rem; }
     }
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header>
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Well Connected home">
         <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -233,275 +76,88 @@
         </svg>
         <span>Well Connected</span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <details class="dropdown">
-          <summary>Schemes of Work</summary>
-          <div class="dropdown-panel">
-            <a href="/sowphysics/">Leaving Certificate Physics<span>Ordinary and Higher Level · Two-year scheme of work</span></a>
-          </div>
-        </details>
-        <details class="dropdown">
-          <summary>Specs</summary>
-          <div class="dropdown-panel">
-            <p class="menu-kicker">My quick guides</p>
-            <a href="/lojcmaths/">My Junior Cycle Mathematics<span>Ordinary and Higher Level · copyable outcomes</span></a>
-            <a href="/specs/my-learning-outcomes.html#lc-maths-ol">My Leaving Certificate Mathematics<span>Ordinary · Higher (includes OL) · Foundation</span></a>
-            <a href="/specs/my-learning-outcomes.html#lc-physics">My Physics<span>Version 5 · searchable, copyable outcomes</span></a>
-            <a href="/specs/my-learning-outcomes.html">My Learning Outcomes<span>Maths, Physics, Science, Applied Maths and Computer Science</span></a>
-            <p class="menu-kicker">Official originals</p>
-            <a href="https://curriculumonline.ie/senior-cycle/senior-cycle-subjects/physics/">Leaving Certificate Physics · Original<span>Official specification and assessment guidance</span></a>
-            <a href="/specs/">Original Specifications Library<span>Official PDFs and reference documents</span></a>
-          </div>
-        </details>
-        <details class="dropdown">
-          <summary>Books</summary>
-          <div class="dropdown-panel">
-            <a href="/book/">Mathematics Book<span>Explore chapters and learning resources</span></a>
-            <a href="/physicsbook/">Physics Book<span>Ordinary and Higher Level · 2025 specification</span></a>
-            <p class="menu-kicker">Leaving Certificate sections</p>
-            <a href="/book/lc-ol-introduction.html">Ordinary Level book guide</a>
-            <a href="/book/lc-hl-introduction.html">Higher Level book guide</a>
-            <a href="/book/lc-fl-learning-outcomes-appendix.html">Foundation Level appendix</a>
-          </div>
-        </details>
-        <details class="dropdown align-right">
-          <summary>Tools</summary>
-          <div class="dropdown-panel">
-            <a href="/apps/">Apps<span>Interactive activities</span></a>
-            <a href="/calculator/">Calculator<span>Scientific calculator methods</span></a>
-            <a href="/pastpapers/">Past Papers<span>Questions and marking schemes</span></a>
-            <a href="/apps/apps/expansion-worksheets/">Worksheets<span>Practice materials</span></a>
-            <a href="/ft/">Official Formula Tables</a>
-            <a href="/formulas/">Formula Reference</a>
-            <a href="https://www.desmos.com/calculator">Desmos<span>Graphs and functions</span></a>
-          </div>
-        </details>
-        <details class="dropdown align-right">
-          <summary>Teaching</summary>
-          <div class="dropdown-panel">
-            <a href="/practice/">Teaching Practice<span>Teaching, learning and professional development</span></a>
-            <a href="/laos/">LAOS Study Guide<span>Learning and Teaching domains</span></a>
-            <a href="/education/">Teaching Principles<span>Educational ideas and practice</span></a>
-            <a href="https://www.youtube.com/@ronandownes3699">Video Lessons<span>YouTube channel</span></a>
-          </div>
-        </details>
-        <a href="#projects">Projects</a>
-        <a href="/publications.html">Publications</a>
-        <a href="#about">About</a>
-      </nav>
+      <span class="owner">Ronan Downes</span>
     </div>
   </header>
-
-  <main id="main">
-    <section class="hero">
-      <div class="shell hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">Revisit · Connect · Extend</p>
-          <h1>Find your next step in maths.</h1>
-          <p>Books, curriculum references, teaching resources and interactive tools, brought together in one clear place.</p>
-          <div class="actions">
-            <a class="button primary" href="/book/">Explore the Maths Book</a>
-            <a class="button secondary" href="/lojcmaths/">Junior Cycle outcomes</a>
-          </div>
-        </div>
-        <aside class="featured" aria-label="Featured curriculum resources">
-          <p class="eyebrow">Start with the course</p>
-          <a class="feature-link" href="/lojcmaths/">
-            <span class="level-mark jc">JC</span>
-            <span><strong>Junior Cycle Mathematics</strong><small>Learning outcomes · Ordinary and Higher Level</small></span>
-          </a>
-          <a class="feature-link" href="/lolcolmaths/">
-            <span class="level-mark ol">OL</span>
-            <span><strong>Leaving Certificate Mathematics</strong><small>Ordinary Level · v6 PDF and source · all four GT areas</small></span>
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="learning-outcomes" aria-labelledby="learning-outcomes-heading">
-      <div class="shell">
-        <div class="section-head">
-          <div><p>Curriculum references</p><h2 id="learning-outcomes-heading">Learning outcome PDFs</h2></div>
-          <p class="intro">Click a title to open the PDF in a new browser tab.</p>
-        </div>
-        <div class="collection-grid">
-          <article class="collection-card">
-            <h3>Junior Cycle Mathematics</h3>
-            <p>Learning outcomes · Version 5</p>
-            <div class="collection-links">
-              <a href="/specs/learning-outcomes/LO_JC_Maths_v5.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span>↗</span></a>
-            </div>
-          </article>
-          <article class="collection-card green">
-            <h3>LC Mathematics · Ordinary Level</h3>
-            <p>Learning outcomes · Version 6</p>
-            <div class="collection-links">
-              <a href="/specs/learning-outcomes/LO_LC_Maths_OL_v6.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span>↗</span></a>
-            </div>
-          </article>
-          <article class="collection-card">
-            <h3>LC Mathematics · Higher Level</h3>
-            <p>Learning outcomes · Version 6</p>
-            <div class="collection-links">
-              <a href="/specs/learning-outcomes/LO_LC_Maths_HL_v6.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span>↗</span></a>
-            </div>
-          </article>
-          <article class="collection-card green">
-            <h3>LC Mathematics · FL</h3>
-            <p>Learning outcomes · Version 6</p>
-            <div class="collection-links">
-              <a href="/specs/learning-outcomes/LO_LC_Maths_FL_v6.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span>↗</span></a>
-            </div>
-          </article>
-          <article class="collection-card">
-            <h3>Physics</h3>
-            <p>Learning outcomes · Version 5</p>
-            <div class="collection-links">
-              <a href="/specs/learning-outcomes/LO_Physics_v5.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span>↗</span></a>
-            </div>
-          </article>
-          <article class="collection-card green">
-            <h3>Junior Cycle Science</h3>
-            <p>Learning outcomes · Version 5</p>
-            <div class="collection-links">
-              <a href="/specs/learning-outcomes/LO_Science_v5.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span>↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="resources">
-      <div class="shell">
-        <div class="section-head">
-          <div><p>Browse by purpose</p><h2>Choose a route</h2></div>
-          <p class="intro">The menus above group resources by what you need: plan, consult the specification, read, teach or practise.</p>
-        </div>
-        <div class="collection-grid">
-          <article class="collection-card">
-            <h3>Schemes of Work</h3>
-            <p>Teacher-facing course plans, separate from the textbooks and specifications.</p>
-            <div class="collection-links"><a href="/sowphysics/">Leaving Certificate Physics</a></div>
-          </article>
-          <article class="collection-card green">
-            <h3>Specs</h3>
-            <p>Move from the curriculum reference to the outcomes for each level.</p>
-            <div class="collection-links">
-              <a href="/lojcmaths/">Junior Cycle Mathematics</a>
-              <a href="/lolcolmaths/">Leaving Certificate · Ordinary Level</a>
-              <a href="/specs/">Specifications Library</a>
-            </div>
-          </article>
-          <article class="collection-card">
-            <h3>Books</h3>
-            <p>Read the developing mathematics and physics books.</p>
-            <div class="collection-links">
-              <a href="/book/">Mathematics Book</a>
-              <a href="/physicsbook/">Physics Book · LC</a>
-            </div>
-          </article>
-          <article class="collection-card red">
-            <h3>Teaching</h3>
-            <p>Resources for classroom practice, professional learning and explanation.</p>
-            <div class="collection-links">
-              <a href="/practice/">Teaching Practice</a>
-              <a href="/laos/">LAOS Study Guide</a>
-              <a href="/education/">Teaching Principles</a>
-              <a href="https://www.youtube.com/@ronandownes3699">Video Lessons</a>
-            </div>
-          </article>
-          <article class="collection-card grey">
-            <h3>Tools</h3>
-            <p>Interactive and print resources for exploring and practising mathematics.</p>
-            <div class="collection-links">
-              <a href="/apps/">Apps</a>
-              <a href="/calculator/">Calculator</a>
-              <a href="/pastpapers/">Past Papers</a>
-              <a href="/apps/apps/expansion-worksheets/">Worksheets</a>
-              <a href="/ft/">Official Formula Tables</a>
-              <a href="/formulas/">Formula Reference</a>
-              <a href="https://www.desmos.com/calculator">Desmos</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="curriculum-title">
-      <div class="shell curriculum-band">
-        <div>
-          <p class="eyebrow" style="color:#53717b">Curriculum pathways</p>
-          <h2 id="curriculum-title">Find the right level.</h2>
-          <p>Open the Junior Cycle outcomes, the new Ordinary Level reference, or the official documents library.</p>
-        </div>
-        <div class="curriculum-links">
-          <a href="/lojcmaths/">Junior Cycle Mathematics<small>Ordinary and Higher Level outcomes</small></a>
-          <a href="/lolcolmaths/">Leaving Certificate · Ordinary<small>All strands, including GT1–GT4</small></a>
-          <a href="/specs/">Curriculum specifications<small>Reference documents and PDFs</small></a>
-          <a href="/publications.html">Publications<small>Books and written work</small></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="shell">
-        <div class="section-head">
-          <div><p>Work beyond the books</p><h2>Projects</h2></div>
-          <p class="intro">Mathematical modelling, data analysis and practical tools.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card">
-            <p class="tag">Research · Mathematical modelling</p>
-            <h3><a href="/netlogo/">HPV Vaccination in Ireland — NetLogo</a></h3>
-            <p>Explore an agent-based model of HPV transmission, vaccination strategies and 100-year scenarios, with original research illustrations.</p>
-          </article>
-          <article class="project-card">
-            <p class="tag">Finance · Interactive tool</p>
-            <h3><a href="/loan-calculator.html">Loan &amp; Compound Interest Calculator</a></h3>
-            <p>Calculate monthly compound interest, explore early repayment and export a month-by-month CSV schedule. Starts with a €500 loan at 10% over one year.</p>
-          </article>
-          <article class="project-card">
-            <p class="tag">Home energy analytics</p>
-            <h3>Smart-meter electricity analysis</h3>
-            <p>Half-hourly electricity data analysed by time of day, weekday, tariff band and high-load events, with weather and household-behaviour questions layered on top.</p>
-          </article>
-          <article class="project-card">
-            <p class="tag">Data</p>
-            <h3>Applied data analysis</h3>
-            <p>Reproducible projects using Python, pandas, notebooks and visualisation to turn raw data into evidence and decisions.</p>
-          </article>
-          <article class="project-card">
-            <p class="tag">Education</p>
-            <h3>Mathematics teaching</h3>
-            <p>Resources, explanations and interactive approaches for making mathematics visible, testable and easier to understand.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="learning">
-      <div class="shell">
-        <div class="section-head"><div><p>Process</p><h2>Learning in public</h2></div></div>
-        <p class="plain-copy">This site is the working record: start with a question, preserve the original data, document the method, build the analysis, then publish what the evidence supports. Projects can then be handed on as independent challenges rather than copied answers.</p>
-        <div class="planned" aria-label="Other resources in development">
-          <span>Mathematics workbook</span><span>Science book</span><span>Science CBAs</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="shell">
-        <div class="section-head"><div><p>About</p><h2>Ronan Downes</h2></div></div>
-        <p class="plain-copy">I am a mathematics educator with postgraduate study in mathematical modelling and data analytics. I am particularly interested in educational technology, practical quantitative modelling and using modern tools to explore real-world data.</p>
-      </div>
-    </section>
+  <main class="shell">
+    <h1>Resources</h1>
+    <p class="lede">Mathematics · Physics · Teaching</p>
+    <table>
+      <caption class="sr-only">Open books, schemes of work, learning outcomes and resources</caption>
+      <thead><tr><th scope="col">Collection</th><th scope="col">Open</th></tr></thead>
+      <tbody>
+        <tr id="schemes">
+          <th scope="row">Schemes of work<small>Course and programme plans</small></th>
+          <td><div class="link-list">
+            <a href="/sowphysics/" target="_blank" rel="noopener noreferrer">Leaving Certificate Physics · Ordinary and Higher</a>
+            <a href="https://github.com/ronandownes/sow_ty_maths/blob/main/README.md" target="_blank" rel="noopener noreferrer">Transition Year Mathematics</a>
+          </div></td>
+        </tr>
+        <tr id="outcomes">
+          <th scope="row">Learning outcomes<small>Direct PDF links · open in a new tab</small></th>
+          <td><div class="link-list">
+            <a href="/specs/learning-outcomes/LO_JC_Maths_v5.pdf" target="_blank" rel="noopener noreferrer">Junior Cycle Maths · v5 PDF</a>
+            <a href="/specs/learning-outcomes/LO_LC_Maths_OL_v9.pdf" target="_blank" rel="noopener noreferrer">LC Maths Ordinary · v9 current PDF</a>
+            <a href="/specs/learning-outcomes/LO_LC_Maths_OL_v6.pdf" target="_blank" rel="noopener noreferrer">LC Maths Ordinary · v6 earlier PDF</a>
+            <a href="/specs/learning-outcomes/LO_LC_Maths_HL_v6.pdf" target="_blank" rel="noopener noreferrer">LC Maths Higher · v6 PDF</a>
+            <a href="/specs/learning-outcomes/LO_LC_Maths_FL_v6.pdf" target="_blank" rel="noopener noreferrer">LC Maths Foundation · v6 PDF</a>
+            <a href="/specs/learning-outcomes/LO_Physics_v5.pdf" target="_blank" rel="noopener noreferrer">Physics · v5 PDF</a>
+            <a href="/specs/learning-outcomes/LO_Science_v5.pdf" target="_blank" rel="noopener noreferrer">Junior Cycle Science · v5 PDF</a>
+          </div></td>
+        </tr>
+        <tr id="books">
+          <th scope="row">Books<small>Read online</small></th>
+          <td><div class="link-list book-links">
+            <a class="book-link" href="/book/" target="_blank" rel="noopener noreferrer">
+              <img src="/book/assets/well-connected-maths-cover.webp" alt="Well Connected Mathematics book cover" width="40" height="54" loading="lazy">
+              <span>Mathematics Book</span>
+            </a>
+            <a class="book-link" href="/physicsbook/" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/physics-book-cover.webp" alt="Well Connected Physics book cover" width="40" height="54" loading="lazy">
+              <span>Physics Book</span>
+            </a>
+            <a class="book-source" href="https://github.com/ronandownes/physicsbook" target="_blank" rel="noopener noreferrer">PreTeXt source</a>
+          </div></td>
+        </tr>
+        <tr id="specifications">
+          <th scope="row">Specifications<small>Reference library</small></th>
+          <td><div class="link-list">
+            <a href="/specs/" target="_blank" rel="noopener noreferrer">Specifications Library</a>
+            <a href="/specs/my-learning-outcomes.html" target="_blank" rel="noopener noreferrer">Searchable text guides</a>
+          </div></td>
+        </tr>
+        <tr id="tools">
+          <th scope="row">Tools<small>Maths and science</small></th>
+          <td><div class="link-list">
+            <a href="/apps/" target="_blank" rel="noopener noreferrer">Apps</a>
+            <a href="/calculator/" target="_blank" rel="noopener noreferrer">Calculator</a>
+            <a href="/pastpapers/" target="_blank" rel="noopener noreferrer">Past Papers</a>
+            <a href="/apps/apps/expansion-worksheets/" target="_blank" rel="noopener noreferrer">Worksheets</a>
+            <a href="/ft/" target="_blank" rel="noopener noreferrer">Formula Tables</a>
+            <a href="/formulas/" target="_blank" rel="noopener noreferrer">Formula Reference</a>
+            <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos</a>
+          </div></td>
+        </tr>
+        <tr id="teaching">
+          <th scope="row">Teaching<small>Practice and professional learning</small></th>
+          <td><div class="link-list">
+            <a href="/practice/" target="_blank" rel="noopener noreferrer">Teaching Practice</a>
+            <a href="/laos/" target="_blank" rel="noopener noreferrer">LAOS Study Guide</a>
+            <a href="/education/" target="_blank" rel="noopener noreferrer">Teaching Principles</a>
+            <a href="https://www.youtube.com/@ronandownes3699" target="_blank" rel="noopener noreferrer">Video Lessons</a>
+          </div></td>
+        </tr>
+        <tr id="projects">
+          <th scope="row">Projects and publications<small>Selected work</small></th>
+          <td><div class="link-list">
+            <a href="/netlogo/" target="_blank" rel="noopener noreferrer">HPV Vaccination Model</a>
+            <a href="/loan-calculator.html" target="_blank" rel="noopener noreferrer">Loan and Compound Interest Calculator</a>
+            <a href="/publications.html" target="_blank" rel="noopener noreferrer">Publications</a>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
   </main>
-
-  <footer>
-    <div class="shell footer-inner">
-      <span>© 2026 Ronan Downes</span>
-      <span>Mathematics · Teaching · Data · Technology</span>
-    </div>
-  </footer>
+  <footer><div class="shell">Well Connected · Ronan Downes</div></footer>
 </body>
 </html>
