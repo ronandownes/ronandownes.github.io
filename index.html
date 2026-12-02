@@ -3,63 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ronan Downes | Well Connected</title>
-  <meta name="description" content="Books, schemes of work, learning outcomes, teaching resources and tools by Ronan Downes.">
+  <title>Well Connected | Ronan Downes</title>
+  <meta name="description" content="Books, learning outcomes, schemes of work and teaching tools by Ronan Downes.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     :root {
       color-scheme: light;
-      --ink: #1b2c35;
-      --muted: #62727a;
-      --line: #e0e6e8;
-      --link: #205a72;
+      --ink: #1d1d1f;
+      --muted: #65656b;
+      --line: #e5e5e7;
+      --link: #005bb5;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       color: var(--ink);
       background: #fff;
-      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: var(--link); }
-    a:focus-visible { outline: 3px solid #78b9ff; outline-offset: 3px; border-radius: 2px; }
-    .shell { width: min(1060px, calc(100% - 36px)); margin: 0 auto; }
+    a:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; border-radius: 4px; }
+    .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
     header { border-bottom: 1px solid var(--line); }
-    .header-inner { min-height: 68px; display: flex; align-items: center; gap: 12px; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-size: 1.02rem; font-weight: 720; }
-    .brand svg { width: 29px; height: 29px; flex: none; }
-    .owner { margin-left: auto; color: var(--muted); font-size: .88rem; }
-    main { padding: 38px 0 58px; }
-    h1 { margin: 0; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.035em; font-weight: 700; }
-    .lede { margin: 7px 0 26px; color: var(--muted); font-size: .97rem; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    table { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 1px solid var(--ink); }
-    thead th { padding: 9px 12px 10px; color: var(--muted); text-align: left; font-size: .73rem; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
-    thead th:first-child { width: 190px; }
-    tbody tr { border-top: 1px solid var(--line); }
-    tbody th, tbody td { padding: 16px 12px; text-align: left; vertical-align: middle; }
-    tbody th { font-size: .96rem; font-weight: 690; line-height: 1.32; }
-    tbody th small { display: block; margin-top: 4px; color: var(--muted); font-size: .81rem; font-weight: 430; }
-    .link-list { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 18px; }
-    .link-list a { text-decoration: underline; text-decoration-color: #b7c9cf; text-underline-offset: 3px; }
-    .link-list a:hover { color: #123d51; text-decoration-color: currentColor; }
-    .book-links { gap: 18px 24px; }
-    .book-link { display: inline-flex; align-items: center; gap: 9px; color: var(--ink) !important; text-decoration: none !important; }
-    .book-link img { display: block; width: 40px; height: 54px; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
-    .book-link span { font-weight: 660; }
-    .book-link:hover span { text-decoration: underline; text-underline-offset: 3px; }
-    .book-source { color: var(--muted) !important; font-size: .85rem; }
-    footer { padding: 18px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
-    @media (max-width: 650px) {
-      .shell { width: min(100% - 28px, 1060px); }
-      main { padding-top: 30px; }
-      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; gap: 20px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
+      color: var(--ink); text-decoration: none; font-size: 1.15rem; font-weight: 650;
+      letter-spacing: -.025em;
+    }
+    .brand svg { width: 30px; height: 30px; flex: none; }
+    .owner { margin-left: auto; color: var(--muted); font-size: .9375rem; }
+    main { padding-block: 22px 36px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    col:first-child { width: 245px; }
+    tbody tr { border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody th, tbody td { padding: 16px 0; text-align: left; vertical-align: top; }
+    tbody th {
+      padding-right: 28px; padding-top: 25px; font-size: 1.125rem;
+      line-height: 1.4; font-weight: 600; letter-spacing: -.025em;
+    }
+    .primary th { font-size: 1.375rem; font-weight: 650; padding-top: 22px; }
+    .link-list { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 24px; }
+    .link-list a {
+      display: inline-flex; align-items: center; min-height: 44px; padding-block: 9px;
+      text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 1px;
+    }
+    .link-list a:hover { text-decoration: underline; }
+    .primary .link-list a { font-size: 1.0625rem; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; gap: 24px; padding-block: 10px 24px; }
+    .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 40px); }
+      col:first-child { width: 210px; }
+      tbody th { padding-right: 20px; }
+      .primary th { font-size: 1.25rem; }
+      .link-list { column-gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 32px); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { gap: 9px; font-size: 1.0625rem; }
+      .brand svg { width: 27px; height: 27px; }
+      .owner { font-size: .875rem; }
+      main { padding-block: 8px 24px; }
       table, tbody, tr, tbody th, tbody td { display: block; width: 100%; }
-      tbody tr { padding: 13px 0 14px; }
-      tbody th { padding: 0 2px 5px; }
-      tbody td { padding: 4px 2px 0; }
-      .link-list { gap: 6px 15px; }
-      .owner { font-size: .82rem; }
+      colgroup { display: none; }
+      tbody tr { padding-block: 17px 13px; }
+      tbody th, .primary th { padding: 0 0 4px; font-size: 1.25rem; }
+      tbody td { padding: 0; }
+      .link-list, .primary .link-list { gap: 0 22px; }
+      .primary .link-list a { font-size: 1rem; }
+    }
+    @media print {
+      .shell { width: 100%; }
+      .header-inner { min-height: 50px; }
+      main { padding-block: 8px; }
+      tbody th, tbody td { padding-block: 8px; }
+      .link-list a { min-height: 0; padding-block: 3px; }
+      tr { break-inside: avoid; }
+      a { color: #111; }
     }
   </style>
 </head>
@@ -80,98 +110,85 @@
     </div>
   </header>
   <main class="shell">
-    <h1>Resources</h1>
-    <p class="lede">Mathematics · Physics · Teaching</p>
+    <h1 class="sr-only">Well Connected resources</h1>
     <table>
-      <caption class="sr-only">Open books, schemes of work, learning outcomes and resources</caption>
-      <thead><tr><th scope="col">Collection</th><th scope="col">Open</th></tr></thead>
+      <caption class="sr-only">Books, learning outcomes, schemes of work and tools</caption>
+      <colgroup><col><col></colgroup>
       <tbody>
-        <tr id="schemes">
-          <th scope="row">Schemes of work<small>Course and programme plans</small></th>
+        <tr id="books" class="primary">
+          <th scope="row">Books</th>
           <td><div class="link-list">
-            <a href="/sowphysics/" target="_blank" rel="noopener noreferrer">Leaving Certificate Physics · Ordinary and Higher</a>
-            <a href="https://github.com/ronandownes/sow_ty_maths/blob/main/README.md" target="_blank" rel="noopener noreferrer">Transition Year Mathematics</a>
+            <a href="/book/">Maths</a>
+            <a href="/physicsbook/read.html">Physics</a>
+            <a href="/practice/book.html">Teaching practice</a>
           </div></td>
         </tr>
-        <tr id="outcomes">
-          <th scope="row">Learning outcomes<small>Direct PDF links · open in a new tab</small></th>
+        <tr id="outcomes" class="primary">
+          <th scope="row">Learning outcomes</th>
           <td><div class="link-list">
-            <a href="/specs/learning-outcomes/LO_JC_Maths_v5.pdf" target="_blank" rel="noopener noreferrer">Junior Cycle Maths · v5 PDF</a>
-            <a href="/specs/learning-outcomes/LO_LC_Maths_OL_v9.pdf" target="_blank" rel="noopener noreferrer">LC Maths Ordinary · v9 current PDF</a>
-            <a href="/specs/learning-outcomes/LO_LC_Maths_OL_v6.pdf" target="_blank" rel="noopener noreferrer">LC Maths Ordinary · v6 earlier PDF</a>
-            <a href="/specs/learning-outcomes/LO_LC_Maths_HL_v6.pdf" target="_blank" rel="noopener noreferrer">LC Maths Higher · v6 PDF</a>
-            <a href="/specs/learning-outcomes/LO_LC_Maths_FL_v6.pdf" target="_blank" rel="noopener noreferrer">LC Maths Foundation · v6 PDF</a>
-            <a href="/specs/learning-outcomes/LO_Physics_v5.pdf" target="_blank" rel="noopener noreferrer">Physics · v5 PDF</a>
-            <a href="/specs/learning-outcomes/LO_Science_v5.pdf" target="_blank" rel="noopener noreferrer">Junior Cycle Science · v5 PDF</a>
+            <a href="/lojcmaths/">Maths · Junior Cycle</a>
+            <a href="/lolcolmaths/#page=1">Maths · LC Ordinary Level</a>
+            <a href="/specs/learning-outcomes/LO_LC_Maths_HL_v6.pdf">Maths · LC Higher Level</a>
+            <a href="/specs/learning-outcomes/LO_LC_Maths_FL_v6.pdf">Maths · LC Foundation Level</a>
+            <a href="/specs/learning-outcomes/LO_Science_v5.pdf">Science · Junior Cycle</a>
+            <a href="/lophysics/">Physics · Leaving Certificate</a>
           </div></td>
         </tr>
-        <tr id="books">
-          <th scope="row">Books<small>Read online or download</small></th>
-          <td><div class="link-list book-links">
-            <a class="book-link" href="/book/" target="_blank" rel="noopener noreferrer">
-              <img src="/book/external/well-connected-maths-cover.webp" alt="Well Connected Mathematics book cover" width="40" height="54" loading="lazy">
-              <span>Mathematics Book</span>
-            </a>
-            <a class="book-link" href="/physicsbook/read.html" target="_blank" rel="noopener noreferrer">
-              <img src="/assets/physics-book-cover.webp" alt="Well Connected Physics book cover" width="40" height="54" loading="lazy">
-              <span>Physics Book</span>
-            </a>
-            <a id="physics-pdf" class="book-source" href="/physicsbook/#formats" target="_blank" rel="noopener noreferrer">Physics PDF (check availability)</a>
-            <a class="book-source" href="https://github.com/ronandownes/physicsbook/blob/main/source/main.ptx" target="_blank" rel="noopener noreferrer">PreTeXt source · main.ptx</a>
-          </div></td>
-        </tr>
-        <tr id="specifications">
-          <th scope="row">Specifications<small>Reference library</small></th>
+        <tr id="schemes" class="primary">
+          <th scope="row">Schemes of work</th>
           <td><div class="link-list">
-            <a href="/specs/" target="_blank" rel="noopener noreferrer">Specifications Library</a>
-            <a href="/specs/my-learning-outcomes.html" target="_blank" rel="noopener noreferrer">Searchable text guides</a>
+            <a href="https://github.com/ronandownes/sow_ty_maths/blob/main/README.md">Maths · Transition Year</a>
+            <a href="/sowphysics/">Physics · Leaving Certificate</a>
           </div></td>
         </tr>
         <tr id="tools">
-          <th scope="row">Tools<small>Maths and science</small></th>
+          <th scope="row">Apps &amp; tools</th>
           <td><div class="link-list">
-            <a href="/apps/" target="_blank" rel="noopener noreferrer">Apps</a>
-            <a href="/calculator/" target="_blank" rel="noopener noreferrer">Calculator</a>
-            <a href="/pastpapers/" target="_blank" rel="noopener noreferrer">Past Papers</a>
-            <a href="/apps/apps/expansion-worksheets/" target="_blank" rel="noopener noreferrer">Worksheets</a>
-            <a href="/ft/" target="_blank" rel="noopener noreferrer">Formula Tables</a>
-            <a href="/formulas/" target="_blank" rel="noopener noreferrer">Formula Reference</a>
-            <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos</a>
+            <a href="/apps/">Maths apps</a>
+            <a href="/calculator/">Calculator</a>
+            <a href="/worksheets/">Worksheets</a>
+            <a href="/pastpapers/">Past papers</a>
+            <a href="https://www.desmos.com/calculator">Desmos</a>
+          </div></td>
+        </tr>
+        <tr id="tables">
+          <th scope="row">Formula tables</th>
+          <td><div class="link-list">
+            <a href="/ft/">Official tables</a>
+            <a href="/formulas/">Extended formulas</a>
           </div></td>
         </tr>
         <tr id="teaching">
-          <th scope="row">Teaching<small>Practice and professional learning</small></th>
+          <th scope="row">Teaching</th>
           <td><div class="link-list">
-            <a href="/practice/" target="_blank" rel="noopener noreferrer">Teaching Practice</a>
-            <a href="/laos/" target="_blank" rel="noopener noreferrer">LAOS Study Guide</a>
-            <a href="/education/" target="_blank" rel="noopener noreferrer">Teaching Principles</a>
-            <a href="https://www.youtube.com/@ronandownes3699" target="_blank" rel="noopener noreferrer">Video Lessons</a>
+            <a href="/laos/">LAOS</a>
+            <a href="/education/">Teaching principles</a>
+          </div></td>
+        </tr>
+        <tr id="specifications">
+          <th scope="row">Curriculum</th>
+          <td><div class="link-list">
+            <a href="/specs/">Specifications</a>
+            <a href="/specs/my-learning-outcomes.html">Text guides</a>
           </div></td>
         </tr>
         <tr id="projects">
-          <th scope="row">Projects and publications<small>Selected work</small></th>
+          <th scope="row">Projects</th>
           <td><div class="link-list">
-            <a href="/netlogo/" target="_blank" rel="noopener noreferrer">HPV Vaccination Model</a>
-            <a href="/loan-calculator.html" target="_blank" rel="noopener noreferrer">Loan and Compound Interest Calculator</a>
-            <a href="/publications.html" target="_blank" rel="noopener noreferrer">Publications</a>
+            <a href="/loan-calculator.html">Loan calculator</a>
+            <a href="/netlogo/">HPV vaccination model</a>
+            <a href="/publications.html">Publications</a>
           </div></td>
         </tr>
       </tbody>
     </table>
   </main>
-  <footer><div class="shell">Well Connected · Ronan Downes</div></footer>
-<script>
-  (() => {
-    const link = document.getElementById('physics-pdf');
-    const pdf = '/physicsbook/downloads/well-connected-physics.pdf';
-    fetch(pdf, {method:'HEAD', cache:'no-cache'}).then(response => {
-      if (response.ok && (response.headers.get('content-type') || '').includes('application/pdf')) {
-        link.href = pdf;
-        link.download = 'well-connected-physics.pdf';
-        link.textContent = 'Physics · Download PDF';
-      }
-    }).catch(() => {});
-  })();
-</script>
+  <footer>
+    <div class="shell footer-inner">
+      <a href="https://www.youtube.com/@ronandownes3699">YouTube</a>
+      <a href="https://www.linkedin.com/in/ronandownes/">LinkedIn</a>
+    </div>
+  </footer>
 </body>
 </html>
+
