@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning Outcomes | Well Connected</title><link rel="icon" href="/favicon.svg?v=3dots" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font:15px/1.35 system-ui;color:#172d40;background:#eef2f5}body{display:grid;grid-template-rows:auto minmax(0,1fr)}header{display:flex;align-items:center;gap:8px 14px;min-height:44px;padding:4px 12px;border-bottom:1px solid #b7c8d6;background:#fff;flex-wrap:wrap}a{color:#17547a}button{font:inherit;background:#fff;color:inherit;border:1px solid #9db2c4;border-radius:6px;min-height:34px;padding:3px 8px;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #0066bb;outline-offset:2px}h1{font-size:clamp(.95rem,2.4vw,1.15rem);margin:0;margin-right:auto}iframe{width:100%;height:100%;border:0}button.edge{position:fixed;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:56px;padding:0;font:1.55rem system-ui;box-shadow:0 2px 6px #0002;background:#fffefa}button.edge[disabled]{visibility:hidden}#prev{left:5px}#next{right:5px}@media (max-width:620px){header{gap:4px 8px}.edge{opacity:.9}.page-count{font-size:.87rem}}</style></head>
+<body><header><a href="/#outcomes">‹ Outcomes</a><h1 id="subject">Learning outcomes</h1><a id="open-pdf" target="_blank" rel="noopener">Open PDF</a><span id="counter" class="page-count" aria-live="polite"></span><button id="full" type="button">Full screen</button></header>
+<iframe id="pdf" title="Learning outcomes PDF"></iframe><button class="edge" id="prev" type="button" aria-label="Previous page" title="Previous page">‹</button><button class="edge" id="next" type="button" aria-label="Next page" title="Next page">›</button>
+<script>
+const subjects={hl:["LC Higher Level Maths","LO_LC_Maths_HL_v6.pdf",15],fl:["LC Foundation Level Maths","LO_LC_Maths_FL_v6.pdf",11],science:["Junior Cycle Science","LO_Science_v5.pdf",5]};
+const key=new URLSearchParams(location.search).get("subject");
+const [title,name,total]=Object.hasOwn(subjects,key)?subjects[key]:subjects.hl;
+const src="/specs/learning-outcomes/"+name,pdf=document.getElementById("pdf"),counter=document.getElementById("counter"),prev=document.getElementById("prev"),next=document.getElementById("next"),full=document.getElementById("full");document.getElementById("subject").textContent=title;document.title=title+" | Learning Outcomes";pdf.title=title+" learning outcomes PDF";
+let page=0;
+function show(value,save=true){const dest=Math.max(1,Math.min(total,Number(value)||1));if(dest===page)return;page=dest;const target=src+"#page="+page;pdf.src=target;document.getElementById("open-pdf").href=target;counter.textContent=page+" / "+total;prev.disabled=page===1;next.disabled=page===total;if(save)history.replaceState(null,"","#page="+page);}
+function initialPage(){return Number(location.hash.match(/^#page=(\d+)$/)?.[1])||1;}
+prev.addEventListener("click",()=>show(page-1));next.addEventListener("click",()=>show(page+1));window.addEventListener("hashchange",()=>show(initialPage(),false));
+async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}}
+full.addEventListener("click",toggleFull);document.addEventListener("fullscreenchange",()=>{full.textContent=document.fullscreenElement?"Exit full screen":"Full screen"});
+document.addEventListener("keydown",event=>{if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey||event.target?.closest?.("input,textarea,select,[contenteditable=true]"))return;if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();show(page+(event.key==="ArrowLeft"?-1:1));}else if(event.key==="f"||event.key==="F"){event.preventDefault();toggleFull();}});
+show(initialPage(),false);
+</script></body></html>
