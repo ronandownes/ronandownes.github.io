@@ -1,0 +1,7 @@
+
+/* Let the native Contents button open the sidebar on demand. */
+@media screen and (scripting: enabled) {
+  #ptx-sidebar:not(.visible) {
+    display: none;
+  }
+}
