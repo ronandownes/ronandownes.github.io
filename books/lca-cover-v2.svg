@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960" role="img" aria-labelledby="book">
+<title id="book">Well Connected LCA Maths: Mathematical Applications, by Ronan Downes</title>
+<rect width="640" height="960" fill="#fbf8f2"/>
+<g fill="#071f34" font-family="DejaVu Serif,Georgia,serif" font-weight="bold">
+<text x="43" y="126" font-size="108" textLength="250" lengthAdjust="spacingAndGlyphs">Well</text>
+<text x="43" y="215" font-size="105" textLength="552" lengthAdjust="spacingAndGlyphs">Connected</text>
+<text x="43" y="304" font-size="103" textLength="551" lengthAdjust="spacingAndGlyphs">LCA Maths</text>
+<text x="320" y="356" text-anchor="middle" font-size="38" font-style="italic" textLength="530" lengthAdjust="spacingAndGlyphs">Mathematical Applications</text>
+<text x="320" y="400" text-anchor="middle" font-size="38" textLength="522" lengthAdjust="spacingAndGlyphs">Leaving Certificate Applied</text>
+<text x="320" y="943" text-anchor="middle" font-size="50" textLength="441" lengthAdjust="spacingAndGlyphs">Ronan Downes</text>
+</g>
+<g stroke="#69716b" stroke-width="2.6" fill="none"><path d="M451 39v87m96-87v87M451 39l96 87m0-87-96 87"/></g>
+<circle cx="451" cy="39" r="13" fill="#e2122d"/><circle cx="547" cy="39" r="13" fill="#42a025"/><circle cx="451" cy="126" r="13" fill="#0aa7e9"/><circle cx="547" cy="126" r="13" fill="#111719"/><circle cx="499" cy="82" r="13" fill="#96988f"/>
+<ellipse cx="227" cy="588" rx="162" ry="115" transform="rotate(-30 227 588)" fill="#c4e7ef" opacity=".8"/>
+<ellipse cx="429" cy="623" rx="151" ry="121" transform="rotate(32 429 623)" fill="#d9edc9" opacity=".8"/>
+<ellipse cx="250" cy="742" rx="161" ry="128" transform="rotate(29 250 742)" fill="#f3dbe1" opacity=".8"/>
+<ellipse cx="390" cy="769" rx="152" ry="112" transform="rotate(-33 390 769)" fill="#deeef4" opacity=".8"/>
+<g stroke="#47515c" stroke-width="4" fill="none"><path d="M320 661V497M320 661L130 607M320 661l190-54M320 661L195 816m125-155 125 155"/></g>
+<circle cx="320" cy="661" r="16" fill="#088ecc"/>
+<g fill="#fffdf8" stroke-width="4.3">
+<circle cx="320" cy="502" r="84" stroke="#009dcc"/><circle cx="130" cy="607" r="89" stroke="#626970"/><circle cx="510" cy="607" r="89" stroke="#4aa045"/><circle cx="195" cy="816" r="89" stroke="#d42639"/><circle cx="445" cy="816" r="89" stroke="#008fc5"/>
+</g>
+<g stroke="#142b3c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Floor plan -->
+<path d="M268 451h104v102H268zM268 490h54v-39m0 39h50m-50 0v22m0 18v23m0-23a18 18 0 0 0 18-18"/>
+<path d="M273 457h41v28h-41z" fill="#d8eff7" stroke="none"/>
+<!-- Sales chart -->
+<path d="M80 563v86h103M91 647v-23h17v23m13 0v-38h17v38m13 0v-52h17v52"/>
+<path d="M91 607l38-22 20 3 26-31m-12 2 12-2v12" stroke="#027eab"/>
+<!-- Spreadsheet -->
+<path d="M461 555h98v104h-98zM461 579h98m-98 20h98m-98 20h98m-98 20h98m-74-84v104m25-104v104m25-104v104" stroke="#346d36"/>
+<path d="M463 557h94v20h-94z" fill="#d6edc5" stroke="none"/>
+<!-- Coins -->
+<circle cx="214" cy="809" r="37" fill="#edd4a1" stroke="#a57a38"/><circle cx="184" cy="820" r="41" fill="#f6d69d" stroke="#a57a38"/><circle cx="184" cy="820" r="33" stroke="#a57a38"/>
+<!-- Calculator -->
+<rect x="402" y="758" width="86" height="117" rx="6" fill="#e8f4f8"/>
+<path d="M411 770h68v25h-68z" fill="#cde3c0"/>
+<path d="M414 807h15v12h-15zM438 807h15v12h-15zM462 807h15v12h-15zM414 828h15v12h-15zM438 828h15v12h-15zM462 828h15v12h-15zM414 849h15v12h-15zM438 849h15v12h-15zM462 849h15v12h-15z" fill="#fff"/>
+</g>
+<text x="184" y="837" text-anchor="middle" font-family="DejaVu Serif,Georgia,serif" font-size="45" font-weight="bold" fill="#925e26">€</text>
+</svg>
