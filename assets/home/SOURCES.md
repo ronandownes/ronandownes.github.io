@@ -29,3 +29,5 @@ The following thumbnails are renders of the actual first page, and the links ope
 These are official reference documents. Ronan's separate LAOS study guide remains linked under More.
 
 The remaining icons are lightweight SVG interface artwork embedded in the home page. No browser chrome, bookmarks or other screenshot metadata is published.
+
+- autism-good-practice-guidance-cover.webp — front cover of the Department of Education’s [Autism Good Practice Guidance for Schools](https://ncseproductionsa.blob.core.windows.net/assets/2026/01/Autism_Good_Practice_Guidance_for_Schools.pdf), published April 2022 and hosted by the NCSE.
