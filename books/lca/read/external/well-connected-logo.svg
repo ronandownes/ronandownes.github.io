@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="title desc">
+ <title id="title">Well Connected Maths logo</title>
+ <desc id="desc">Five dots: red, green, blue and black corners, with grey in the centre.</desc>
+ <circle cx="7.5" cy="7.5" r="5.25" fill="#E63329"/><circle cx="24.5" cy="7.5" r="5.25" fill="#3FAE49"/><circle cx="7.5" cy="24.5" r="5.25" fill="#2D7DD2"/><circle cx="24.5" cy="24.5" r="5.25" fill="#1A1A1A"/><circle cx="16" cy="16" r="5.25" fill="#858585"/>
+</svg>

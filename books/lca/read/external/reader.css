@@ -1,0 +1,12 @@
+@media screen and (max-width: 480px) {
+  .ptx-masthead .ptx-banner {
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ptx-masthead .logo-link {
+    display: flex;
+    flex: 0 0 2rem;
+    height: 2rem;
+  }
+}

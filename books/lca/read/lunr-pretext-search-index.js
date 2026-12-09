@@ -97,7 +97,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "1.4",
   "title": "Compare the full cost",
-  "body": "Compare the full cost The lowest shelf price may be the wrong price to compare. Worked example Supplier A sells 2.5 L for €18, or €7.20 per litre. B sells 5 L for €33, or €6.60 per litre. If the job needs 3 L and each quote has €5 delivery, A costs €41 for two tins; B costs €38 for one. You need 7 L. Supplier C sells 3 L for €21 and charges €4 delivery. D sells 4 L for €25, with free collection. Find the full purchase costs. C: 3 tins, €67. D: 2 tins, €50, excluding any cost of travelling to collect. Take it further What would make C a better choice even at the higher price? "
+  "body": " Compare the full cost  The lowest shelf price may be the wrong price to compare.   Worked example  Supplier A sells 2.5 L for €18, or €7.20 per litre. B sells 5 L for €33, or €6.60 per litre. If the job needs 3 L and each quote has €5 delivery, A costs €41 for two tins; B costs €38 for one.   Buying enough paint for a 3 L job. Each supplier delivers 5 L. Two smaller tins cost €3 more than one large tin.   Supplier A: two 2.5-litre tins at €18 each, plus one €5 delivery, total €41. Supplier B: one 5-litre tin at €33, plus one €5 delivery, total €38.       You need 7 L. Supplier C sells 3 L for €21 and charges €4 delivery. D sells 4 L for €25, with free collection. Find the full purchase costs.    C: 3 tins, €67. D: 2 tins, €50, excluding any cost of travelling to collect.     Take it further  What would make C a better choice even at the higher price?   "
 },
 {
   "id": "module-1-lesson-4-3",
@@ -106,16 +106,16 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "1.4.1",
   "title": "Worked example.",
-  "body": "Worked example Supplier A sells 2.5 L for €18, or €7.20 per litre. B sells 5 L for €33, or €6.60 per litre. If the job needs 3 L and each quote has €5 delivery, A costs €41 for two tins; B costs €38 for one. "
+  "body": " Worked example  Supplier A sells 2.5 L for €18, or €7.20 per litre. B sells 5 L for €33, or €6.60 per litre. If the job needs 3 L and each quote has €5 delivery, A costs €41 for two tins; B costs €38 for one.   Buying enough paint for a 3 L job. Each supplier delivers 5 L. Two smaller tins cost €3 more than one large tin.   Supplier A: two 2.5-litre tins at €18 each, plus one €5 delivery, total €41. Supplier B: one 5-litre tin at €33, plus one €5 delivery, total €38.    "
 },
 {
   "id": "module-1-lesson-4-4",
   "level": "2",
   "url": "module-1-lesson-4.html#module-1-lesson-4-4",
   "type": "Checkpoint",
-  "number": "1.4.2",
+  "number": "1.4.3",
   "title": "",
-  "body": "You need 7 L. Supplier C sells 3 L for €21 and charges €4 delivery. D sells 4 L for €25, with free collection. Find the full purchase costs. C: 3 tins, €67. D: 2 tins, €50, excluding any cost of travelling to collect. "
+  "body": "  You need 7 L. Supplier C sells 3 L for €21 and charges €4 delivery. D sells 4 L for €25, with free collection. Find the full purchase costs.    C: 3 tins, €67. D: 2 tins, €50, excluding any cost of travelling to collect.   "
 },
 {
   "id": "module-1-lesson-5",
