@@ -1,0 +1,183 @@
+<!doctype html><html lang="en-IE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>20 Number Theory Projects | Well Connected</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/books/shelf.css"><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><nav aria-label="Site"><a href="/">Well Connected</a><a href="/books/">Books</a></nav><main><p><a href="./">Transition Year Maths</a></p><article id="chapter-ty-number-theory">
+  <h1>20 Number Theory Projects</h1>
+  <div>
+    <p>Choose a question that makes you curious. Each project has a finite investigation that you can finish and another student can verify. Some connect to famous conjectures; your project is to investigate the stated range and explain your evidence.</p>
+  </div>
+  <section id="ty-number-theory-projects">
+    <h2>Choose Your Investigation</h2>
+    <aside>
+      <h2>Learning Intentions</h2>
+      <ul>
+        <li><p>Ask a precise question and collect reproducible mathematical evidence.</p></li>
+        <li><p>Explain a pattern, check a counterexample and distinguish evidence from proof.</p></li>
+        <li><p>Communicate a conclusion that another student can verify independently.</p></li>
+      </ul>
+    </aside>
+    <div>
+      <p><strong>Your finished display:</strong> a clear question; a table, diagram or graph; at least two worked checks; your explanation; the exact limits of your conclusion; and your sources. Use one poster or four short slides, followed by a two-minute explanation.</p>
+      <p><strong>How to work:</strong> predict first, calculate systematically, look for a failure, and exchange checks with a partner. A calculator, spreadsheet or short program may help. Keep formulas or code so the results can be reproduced. If AI helps, record what it suggested and what you checked yourself.</p>
+      <p><strong>A manageable sequence:</strong> one lesson to choose and plan; one to collect evidence; one to explain and check; one to prepare and share. A stretch question is optional. These are TY investigations inspired by mathematical investigation work, rather than an official CBA assessment task.</p>
+      <p><strong>Claim language:</strong> write <q>I verified this for every integer from … to …</q> when you have checked a range. Reserve <q>proved for all</q> for a valid general argument. Goldbach, twin-prime and Collatz projects do not ask you to settle the general conjectures.</p>
+    </div>
+    <section id="ty-project-recurring-decimals">
+      <h3>Recurring Decimals: Where Does the Repeat Begin?</h3>
+      <p><strong>Question.</strong> What decides whether a fraction terminates, and how long its repeating block is?</p>
+      <p><strong>Investigate.</strong> Find the exact decimal behaviour of \(1/n\) for \(2\leq n\leq30\). Record any non-repeating prefix, the repeating block and its length. Track remainders in long division: a displayed calculator decimal may be rounded.</p>
+      <p><strong>Start here.</strong> \(1/8=0.125\), \(1/6=0.1\overline{6}\) and \(1/7=0.\overline{142857}\). Their period lengths are \(0\), \(1\) and \(6\).</p>
+      <p><strong>Display and explain.</strong> Colour-code terminating and recurring cases, then compare denominator factorisations. Explain why a repeated remainder forces the digits to repeat. Reduce a fraction before applying the denominator rule.</p>
+      <p><strong>Stretch.</strong> Prove that a reduced fraction terminates in base ten exactly when its denominator has no prime factors other than \(2\) and \(5\).</p>
+    </section>
+    <section id="ty-project-cyclic-numbers">
+      <h3>142857: The Number That Rotates</h3>
+      <p><strong>Question.</strong> Why do the multiples of \(142857\) appear to rotate its digits?</p>
+      <p><strong>Investigate.</strong> Calculate \(k\times142857\) for \(1\leq k\leq7\). Compare the decimal expansions of \(k/7\) for \(1\leq k\leq6\), using long division to verify the blocks.</p>
+      <p><strong>Start here.</strong> \(2\times142857=285714\) and \(7\times142857=999999\). The seventh multiple does not rotate the same six digits.</p>
+      <p><strong>Display and explain.</strong> Arrange the six rotations around a circle. Use \(7\times142857=10^6-1\) to connect multiplication with the fraction \(1/7\).</p>
+      <p><strong>Stretch.</strong> Compare \(1/11\), \(1/13\), \(1/17\) and \(1/19\). Which have period \(p-1\)? Keep a leading zero when it belongs to a repeating block.</p>
+    </section>
+    <section id="ty-project-egyptian-fractions">
+      <h3>Egyptian Fractions: One Numerator, Many Possibilities</h3>
+      <p><strong>Question.</strong> Can a proper fraction be written as a sum of distinct unit fractions?</p>
+      <p><strong>Investigate.</strong> List the distinct reduced fractions \(a/b\) with \(1\leq a\lt b\leq12\). Repeatedly subtract the largest unit fraction no greater than the remainder. Record the number of terms and largest denominator.</p>
+      <p><strong>Start here.</strong> \(2/3=1/2+1/6\) and \(4/5=1/2+1/4+1/20\). Verify both by finding a common denominator.</p>
+      <p><strong>Display and explain.</strong> Show fraction-bar diagrams and exact sums for five examples. Compare different valid decompositions of the same fraction; the greedy method need not use the fewest terms.</p>
+      <p><strong>Stretch.</strong> Explain why the numerator of the reduced remainder decreases at each non-final step of the greedy method.</p>
+    </section>
+    <section id="ty-project-goldbach">
+      <h3>Goldbach: Every Even Number as Two Primes?</h3>
+      <p><strong>Question.</strong> How many prime-pair representations do small even numbers have?</p>
+      <p><strong>Investigate.</strong> For each even integer \(4\leq N\leq200\), list every pair of primes \(p\leq q\) with \(p+q=N\). Count a pair once; equal primes are allowed.</p>
+      <p><strong>Start here.</strong> \(10=3+7=5+5\) has two unordered prime pairs. Check primality by trial division using primes no greater than the square root.</p>
+      <p><strong>Display and explain.</strong> Plot the number of representations against \(N\). Identify the even numbers with the fewest and most representations in your range.</p>
+      <p><strong>Stretch.</strong> Extend the range to \(1000\) and independently check five rows. State precisely why this finite investigation does not prove the universal conjecture.</p>
+    </section>
+    <section id="ty-project-perfect-numbers">
+      <h3>Perfect Numbers: Exactly the Sum of Their Parts</h3>
+      <p><strong>Question.</strong> Which numbers equal the sum of their positive proper divisors?</p>
+      <p><strong>Investigate.</strong> Search \(2\leq n\leq10000\), recording the proper-divisor sum. A proper divisor excludes the number itself. Pair factors to make a spreadsheet or program efficient.</p>
+      <p><strong>Start here.</strong> \(6=1+2+3\) and \(28=1+2+4+7+14\). Check \(496\) and \(8128\) by listing their divisors.</p>
+      <p><strong>Display and explain.</strong> Make a divisor diagram for each perfect number found and show the sums exactly.</p>
+      <p><strong>Stretch.</strong> Test \(2^{p-1}(2^p-1)\) for \(p=2,3,5,7\). Explain why the construction works when \(2^p-1\) is prime; do not assume it is prime for every prime \(p\).</p>
+    </section>
+    <section id="ty-project-amicable-numbers">
+      <h3>Amicable Numbers: A Two-Way Friendship</h3>
+      <p><strong>Question.</strong> Can two different numbers be the proper-divisor sums of one another?</p>
+      <p><strong>Investigate.</strong> Calculate \(s(n)\), the sum of positive proper divisors, for \(2\leq n\leq1000\). Find pairs within this range with \(s(a)=b\), \(s(b)=a\) and \(a\ne b\). Record each pair once.</p>
+      <p><strong>Start here.</strong> The proper divisors of \(220\) sum to \(284\); those of \(284\) sum to \(220\). Verify both lists.</p>
+      <p><strong>Display and explain.</strong> Use two arrows labelled with divisor sums. Explain why a perfect number does not count as an amicable pair under this definition.</p>
+      <p><strong>Stretch.</strong> Search up to \(10000\) and compare the factorisations of any additional pairs.</p>
+    </section>
+    <section id="ty-project-abundant-deficient">
+      <h3>Abundant, Deficient or Perfect?</h3>
+      <p><strong>Question.</strong> How does a number compare with the sum of its proper divisors?</p>
+      <p><strong>Investigate.</strong> Classify \(1\leq n\leq100\) as deficient if \(s(n)\lt n\), perfect if \(s(n)=n\), or abundant if \(s(n)\gt n\). Use \(s(1)=0\).</p>
+      <p><strong>Start here.</strong> \(s(8)=7\), \(s(6)=6\) and \(s(12)=16\). These give one example of each type.</p>
+      <p><strong>Display and explain.</strong> Build a coloured hundred square with a written key. Compare odd and even cases, and explain why every prime is deficient.</p>
+      <p><strong>Stretch.</strong> Investigate \(945\). If your first hundred suggest that every abundant number is even, use its divisors to test that conjecture.</p>
+    </section>
+    <section id="ty-project-aliquot-chains">
+      <h3>Aliquot Chains: Where Do Divisors Take You?</h3>
+      <p><strong>Question.</strong> What happens when we repeatedly replace a number by its proper-divisor sum?</p>
+      <p><strong>Investigate.</strong> Start with \(6,10,12,20,28,220\). Stop at \(0\), at a repeated value, or after \(30\) steps. Record which stopping rule applied; use \(s(1)=0\).</p>
+      <p><strong>Start here.</strong> \(12\to16\to15\to9\to4\to3\to1\to0\). Check every arrow by listing divisors.</p>
+      <p><strong>Display and explain.</strong> Draw the chains, identifying fixed points and two-number loops. Explain how perfect and amicable numbers appear.</p>
+      <p><strong>Stretch.</strong> Add all starting values from \(2\) to \(50\). A chain unfinished at the step limit is unresolved by your computation, rather than proved to continue forever.</p>
+    </section>
+    <section id="ty-project-twin-primes">
+      <h3>Twin Primes: Neighbours Two Apart</h3>
+      <p><strong>Question.</strong> Where do prime pairs separated by \(2\) occur?</p>
+      <p><strong>Investigate.</strong> List every pair \((p,p+2)\) with both primes at most \(1000\). Count pairs in each hundred, using the smaller prime to assign the interval.</p>
+      <p><strong>Start here.</strong> \((3,5)\), \((5,7)\) and \((11,13)\) qualify; \((7,9)\) does not.</p>
+      <p><strong>Display and explain.</strong> Plot the pairs on a number line. Prove that every pair except \((3,5)\) has the form \((6k-1,6k+1)\), and explain why that form alone does not guarantee two primes.</p>
+      <p><strong>Stretch.</strong> Look for prime triples \((p,p+2,p+4)\). Explain the special role of \(3\), and distinguish a finite twin-prime list from a proof of infinitely many pairs.</p>
+    </section>
+    <section id="ty-project-prime-gaps">
+      <h3>Prime Deserts: How Long Can a Gap Be?</h3>
+      <p><strong>Question.</strong> Are there arbitrarily long runs of consecutive composite numbers?</p>
+      <p><strong>Investigate.</strong> List consecutive primes up to \(1000\) and their differences. Separate gap size \(q-p\) from the number \(q-p-1\) of composite integers between them.</p>
+      <p><strong>Start here.</strong> \(113\) and \(127\) are consecutive primes: the gap is \(14\) and the \(13\) intervening integers are composite. Find a factor of each integer from \(114\) to \(126\).</p>
+      <p><strong>Display and explain.</strong> Make a prime-gap chart and a checked <q>prime-free decade</q>.</p>
+      <p><strong>Stretch.</strong> Prove that \((k+1)!+2,\ldots,(k+1)!+(k+1)\) are \(k\) consecutive composite numbers for every positive integer \(k\).</p>
+    </section>
+    <section id="ty-project-euler-polynomial">
+      <h3>A Prime Generator That Eventually Fails</h3>
+      <p><strong>Question.</strong> How convincing is a formula that keeps producing primes?</p>
+      <p><strong>Investigate.</strong> Calculate \(n^2+n+41\) for \(0\leq n\leq50\), checking each value for primality rather than assuming the pattern continues.</p>
+      <p><strong>Start here.</strong> The first values are \(41,43,47,53,61\). At \(n=40\), the value is \(1681=41^2\).</p>
+      <p><strong>Display and explain.</strong> Show the run of prime outputs and mark the first failure. Include the factorisation of every composite output in your range.</p>
+      <p><strong>Stretch.</strong> Replace \(41\) by \(17\). Explain algebraically why \(n=p-1\) defeats the claim that \(n^2+n+p\) is always prime for any prime \(p\).</p>
+    </section>
+    <section id="ty-project-mersenne-primes">
+      <h3>Mersenne Numbers: Is a Prime Exponent Enough?</h3>
+      <p><strong>Question.</strong> When is \(2^n-1\) prime?</p>
+      <p><strong>Investigate.</strong> Test every exponent \(2\leq n\leq20\). Record \(n\), \(2^n-1\) and either a primality check or a non-trivial factor.</p>
+      <p><strong>Start here.</strong> \(2^3-1=7\), but \(2^{11}-1=2047=23\times89\). A prime exponent does not guarantee a prime result.</p>
+      <p><strong>Display and explain.</strong> Compare prime and composite exponents, then connect successful cases to the perfect-number construction.</p>
+      <p><strong>Stretch.</strong> If \(n=ab\) with \(a,b\gt1\), factor \(2^{ab}-1\) using a geometric sum. Deduce why a prime result requires a prime exponent.</p>
+    </section>
+    <section id="ty-project-fermat-numbers">
+      <h3>Fermat Numbers: Five Successes and a Surprise</h3>
+      <p><strong>Question.</strong> Does \(F_n=2^{2^n}+1\) always give a prime?</p>
+      <p><strong>Investigate.</strong> Calculate \(F_n\) for \(0\leq n\leq5\). Verify primality for the first five by trial division, using technology when needed. For \(F_5\), verify the supplied factorisation exactly.</p>
+      <p><strong>Start here.</strong> The first values are \(3,5,17,257,65537\), but \(F_5=4294967297=641\times6700417\).</p>
+      <p><strong>Display and explain.</strong> Make a growth chart and show the multiplication that breaks the apparent pattern.</p>
+      <p><strong>Stretch.</strong> Test \(F_0F_1\cdots F_{n-1}=F_n-2\) for \(1\leq n\leq5\), then try an algebraic proof.</p>
+    </section>
+    <section id="ty-project-ulam-spiral">
+      <h3>The Ulam Spiral: Pictures Made of Primes</h3>
+      <p><strong>Question.</strong> What patterns appear when primes are marked on a square spiral?</p>
+      <p><strong>Investigate.</strong> Put \(1\) at the centre, move right to \(2\), then turn anticlockwise with runs of lengths \(1,1,2,2,3,3,\ldots\). Continue to \(441\) and mark the primes. Keep \(1\) unmarked.</p>
+      <p><strong>Start here.</strong> The first marked entries are \(2,3,5,7\). The square numbers \(1,9,25,49\) lie on one diagonal from the centre.</p>
+      <p><strong>Display and explain.</strong> Show a fully numbered spiral and verify a promising diagonal by listing its entries and checking each one.</p>
+      <p><strong>Stretch.</strong> Compare the diagonal containing \(3,13,31,57\). Why can a striking visual pattern still include composite numbers?</p>
+    </section>
+    <section id="ty-project-euclid-algorithm">
+      <h3>Euclid’s Algorithm: A Race to Find the HCF</h3>
+      <p><strong>Question.</strong> Which pairs take the most divisions to find their highest common factor?</p>
+      <p><strong>Investigate.</strong> Apply Euclid’s remainder algorithm to \((48,18),(55,34),(89,55),(144,89),(100,37)\). Count divisions, including the final division giving remainder zero. Compare with listing factors.</p>
+      <p><strong>Start here.</strong> \(48=2(18)+12\), \(18=1(12)+6\), \(12=2(6)+0\); the HCF is \(6\), found in three divisions.</p>
+      <p><strong>Display and explain.</strong> Make a division-count table and use factor arguments to explain why replacing \((a,b)\) by \((b,a\bmod b)\) preserves the HCF.</p>
+      <p><strong>Stretch.</strong> Investigate consecutive Fibonacci numbers and explain why repeated quotient \(1\) slows the algorithm.</p>
+    </section>
+    <section id="ty-project-last-digits">
+      <h3>Last-Digit Cycles: Huge Powers Without Huge Calculations</h3>
+      <p><strong>Question.</strong> Can we predict the last digit of an enormous power?</p>
+      <p><strong>Investigate.</strong> Record the last digit of \(a^n\) for \(a=2,3,7,8\) and \(1\leq n\leq20\). Find each cycle length and use remainders to make predictions.</p>
+      <p><strong>Start here.</strong> Powers of \(7\) end in \(7,9,3,1\), then repeat. Since \(2026\) leaves remainder \(2\) on division by \(4\), \(7^{2026}\) ends in \(9\).</p>
+      <p><strong>Display and explain.</strong> Draw four digit-cycle wheels. Check five predictions by modular arithmetic or exact-integer computation.</p>
+      <p><strong>Stretch.</strong> Investigate the final two digits. Explain why a calculator’s rounded scientific notation cannot reliably verify the last digits.</p>
+    </section>
+    <section id="ty-project-divisibility-tests">
+      <h3>Divisibility Detectives: Why Do the Tricks Work?</h3>
+      <p><strong>Question.</strong> Can we explain divisibility tests instead of merely memorising them?</p>
+      <p><strong>Investigate.</strong> Test the digit-sum rules for \(3\) and \(9\), the alternating-sum rule for \(11\), and the \(7\) rule: remove the last digit, double it, and subtract it from the remaining number. Check \(30\) three- or four-digit integers, including multiples and non-multiples.</p>
+      <p><strong>Start here.</strong> \(2728\) has alternating sum \(2-7+2-8=-11\) and equals \(11\times248\). For \(203\), \(20-2(3)=14\), confirming divisibility by \(7\).</p>
+      <p><strong>Display and explain.</strong> Give one worked test and one countercheck for each divisor. Derive a rule using place value.</p>
+      <p><strong>Stretch.</strong> Write \(N=10a+b\) and use \(10(a-2b)=N-21b\) to justify the rule for \(7\).</p>
+    </section>
+    <section id="ty-project-pythagorean-triples">
+      <h3>Pythagorean Triples: Making Whole-Number Triangles</h3>
+      <p><strong>Question.</strong> How can two integers generate right-angled triangles?</p>
+      <p><strong>Investigate.</strong> For \(2\leq m\leq14\) and \(1\leq n\lt m\), calculate \(a=m^2-n^2\), \(b=2mn\) and \(c=m^2+n^2\). Keep \(c\leq200\), order the legs and remove duplicate triples.</p>
+      <p><strong>Start here.</strong> \((m,n)=(2,1)\) gives \((3,4,5)\); \((3,2)\) gives \((5,12,13)\).</p>
+      <p><strong>Display and explain.</strong> Draw three triangles and verify \(a^2+b^2=c^2\). Mark a triple primitive when its three entries have HCF \(1\).</p>
+      <p><strong>Stretch.</strong> Expand the formula to prove the identity. Investigate why coprime \(m,n\) of opposite parity produce primitive triples.</p>
+    </section>
+    <section id="ty-project-square-triangular">
+      <h3>Square and Triangular: Two Shapes, One Number</h3>
+      <p><strong>Question.</strong> Which numbers can form both a square and a triangular dot pattern?</p>
+      <p><strong>Investigate.</strong> Calculate \(T_n=n(n+1)/2\) for \(1\leq n\leq300\). Test each result for being a perfect square, recording the square root as an integer.</p>
+      <p><strong>Start here.</strong> \(T_8=8(9)/2=36=6^2\) and \(T_{49}=1225=35^2\).</p>
+      <p><strong>Display and explain.</strong> Draw both dot arrangements for \(36\), list every match in your range, and verify each match by substitution into both formulas.</p>
+      <p><strong>Stretch.</strong> Rearrange \(n(n+1)/2=k^2\) to obtain \((2n+1)^2-8k^2=1\). Investigate this new equation without claiming your finite list is complete for all integers.</p>
+    </section>
+    <section id="ty-project-collatz">
+      <h3>Collatz: One Rule, Unexpected Journeys</h3>
+      <p><strong>Question.</strong> How long do small starting numbers take to reach \(1\)?</p>
+      <p><strong>Investigate.</strong> Start with each integer from \(1\) to \(100\). If it is even, divide by \(2\); if odd, replace it by \(3n+1\). Stop at \(1\) or after \(1000\) steps. Record steps and the highest value reached.</p>
+      <p><strong>Start here.</strong> \(6\to3\to10\to5\to16\to8\to4\to2\to1\) takes eight steps and peaks at \(16\). Starting at \(1\) takes zero steps.</p>
+      <p><strong>Display and explain.</strong> Plot starting number against steps. Compare \(27\) with neighbouring starts, and check selected chains by hand.</p>
+      <p><strong>Stretch.</strong> Explain why success for every tested start does not establish the claim for every positive integer. Keep any unfinished computation labelled as unfinished.</p>
+    </section>
+  </section>
+</article><footer><a href="./">TY Maths contents</a></footer></main></html>
