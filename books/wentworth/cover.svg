@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="585" viewBox="0 0 390 585" role="img" aria-labelledby="title">
+<title id="title">The First Steps in Algebra · G. A. Wentworth · 1904</title>
+<defs><linearGradient id="spine"><stop stop-color="#051e1e"/><stop offset=".018" stop-color="#244941"/><stop offset=".045" stop-color="#0d312d"/><stop offset=".059" stop-color="#062820"/><stop offset=".074" stop-color="#163e37"/><stop offset=".8" stop-color="#103732"/><stop offset="1" stop-color="#0c302b"/></linearGradient></defs>
+<path fill="url(#spine)" d="M0 0h390v585H0z"/>
+<g fill="none" stroke="#daba78"><rect x="38" y="23" width="331" height="539" stroke-width="2"/><rect x="44" y="29" width="319" height="527"/>
+<path d="M44 56q27 0 27-27m265 0q0 27 27 27m0 473q-27 0-27 27m-265 0q0-27-27-27M87 310h98m37 0h98M87 493h98m37 0h98"/>
+<path fill="#daba78" d="M203 304l7 6-7 6-7-6zM203 487l7 6-7 6-7-6z"/></g>
+<g text-anchor="middle" font-family="Georgia,Times New Roman,serif" fill="#fff2cf">
+<text x="204" y="93" letter-spacing="6" font-size="24">THE</text>
+<text x="204" y="147" font-size="44">FIRST STEPS</text>
+<text x="204" y="185" fill="#e1bb74" font-size="27" font-style="italic">in</text>
+<text x="204" y="242" font-size="53">ALGEBRA</text>
+<text x="204" y="280" letter-spacing="1.8" font-size="20">G. A. WENTWORTH</text>
+<text x="205" y="535" letter-spacing="6" font-size="23" fill="#e1bb74">1904</text></g>
+<circle cx="93" cy="363" r="6" fill="#fff2cf"/><circle cx="121" cy="363" r="6" fill="#fff2cf"/><circle cx="149" cy="363" r="6" fill="#fff2cf"/><circle cx="177" cy="363" r="6" fill="#fff2cf"/><circle cx="205" cy="363" r="6" fill="#fff2cf"/><circle cx="255" cy="363" r="6" fill="#e1bb74"/><circle cx="283" cy="363" r="6" fill="#e1bb74"/><circle cx="311" cy="363" r="6" fill="#e1bb74"/><circle cx="93" cy="390" r="6" fill="#fff2cf"/><circle cx="121" cy="390" r="6" fill="#fff2cf"/><circle cx="149" cy="390" r="6" fill="#fff2cf"/><circle cx="177" cy="390" r="6" fill="#fff2cf"/><circle cx="205" cy="390" r="6" fill="#fff2cf"/><circle cx="255" cy="390" r="6" fill="#e1bb74"/><circle cx="283" cy="390" r="6" fill="#e1bb74"/><circle cx="311" cy="390" r="6" fill="#e1bb74"/><circle cx="93" cy="417" r="6" fill="#fff2cf"/><circle cx="121" cy="417" r="6" fill="#fff2cf"/><circle cx="149" cy="417" r="6" fill="#fff2cf"/><circle cx="177" cy="417" r="6" fill="#fff2cf"/><circle cx="205" cy="417" r="6" fill="#fff2cf"/><circle cx="255" cy="417" r="6" fill="#e1bb74"/><circle cx="283" cy="417" r="6" fill="#e1bb74"/><circle cx="311" cy="417" r="6" fill="#e1bb74"/><circle cx="93" cy="444" r="6" fill="#fff2cf"/><circle cx="121" cy="444" r="6" fill="#fff2cf"/><circle cx="149" cy="444" r="6" fill="#fff2cf"/><circle cx="177" cy="444" r="6" fill="#fff2cf"/><circle cx="205" cy="444" r="6" fill="#fff2cf"/><circle cx="255" cy="444" r="6" fill="#e1bb74"/><circle cx="283" cy="444" r="6" fill="#e1bb74"/><circle cx="311" cy="444" r="6" fill="#e1bb74"/></svg>
