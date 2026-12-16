@@ -89,7 +89,12 @@ dialog button{font-size:1.55rem;width:42px;height:42px}
 dialog input{width:100%;padding:12px 10px;border:1px solid #c0cfde;border-radius:5px}
 dialog p{font-size:.86rem;color:var(--sub)}
 #results{max-height:50dvh;overflow-y:auto;overscroll-behavior:contain}
-#results a{display:block;border-top:1px solid var(--line);padding:12px 6px;font-weight:550}
+.match{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
+#results a{display:block;flex:1;padding:12px 6px;font-weight:550}
+.match button{flex:none;display:grid;place-items:center;width:44px;height:44px;color:var(--sub);border-radius:6px}
+.match button:hover,.match button:focus-visible{background:var(--pale);color:var(--blue)}
+.match svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#address{margin-bottom:8px}
 #results a:hover,#results a:focus-visible{outline-offset:-3px;background:var(--pale)}
 #results small{display:block;color:var(--sub);font-weight:400}
 @media(max-width:1100px){
@@ -98,7 +103,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
 }
 @media(max-width:920px){
   .mast{flex-wrap:wrap;gap:5px;padding:14px 0 4px}.mast nav{order:3;flex-basis:100%;justify-content:space-between}
-  .lead{grid-template-columns:60% 40%}.plot>span{bottom:4%}.primary .plain{padding:5px}.worked{gap:12px;font-size:.85rem}
+  .lead{grid-template-columns:60% 40%}.plot>span{bottom:4%}.primary .plain{padding:5px}.primary a span{display:none}.worked{gap:12px;font-size:.85rem}
   .shelves{grid-template-columns:1fr 1fr}.shelves section:last-child{grid-column:1/-1}
   .booklist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.booklist a:nth-child(2){border:0}.planning{display:block}.planning nav{margin-top:7px}
 }
@@ -134,7 +139,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
     <a href="/learning-outcomes/">Learning outcomes</a><a href="/apps/">Apps</a><a href="/books/">Books</a>
     <a href="/pastpapers/">Past papers</a><a href="/gallery/">Gallery</a>
   </nav>
-  <button type="button" class="search" id="open" aria-haspopup="dialog" hidden>
+  <button type="button" class="search" id="open" aria-label="Search" aria-keyshortcuts="/" aria-haspopup="dialog" hidden>
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
     Search <kbd>/</kbd>
   </button>
@@ -226,17 +231,17 @@ dialog p{font-size:.86rem;color:var(--sub)}
     <section id="books">
       <h2><a href="/books/">Books <span aria-hidden="true">→</span></a></h2>
       <div class="booklist">
-        <a href="/maths-book-pretext/" data-key="mathematics maths textbook pretext"><img src="/maths-book-pretext/external/well-connected-maths-cover-current.webp" alt=""><span>Well Connected Maths<small>All levels</small></span></a>
-        <a href="/practice/" data-key="general teacher planning professional teachingpractice"><img src="/practice/teaching-practice-living-cover.png" alt=""><span>Teaching Practice<small>Professional reference</small></span></a>
-        <a href="/books/first-steps/" data-key="jc number algebra"><img src="/books/first-steps/cover.svg" alt=""><span>First Steps in Maths<small>Junior Cycle</small></span></a>
-        <a href="/books/science/" data-key="jc biology chemistry physics"><img src="/assets/home/science-book.png" alt=""><span>Well Connected Science<small>Junior Cycle</small></span></a>
+        <a href="/maths-book-pretext/" data-title="Well Connected Maths · All levels" data-key="mathematics maths textbook pretext"><img src="/maths-book-pretext/external/well-connected-maths-cover-current.webp" alt=""><span>Well Connected Maths<small>All levels</small></span></a>
+        <a href="/practice/" data-title="Teaching Practice" data-key="general teacher planning professional teachingpractice"><img src="/practice/teaching-practice-living-cover.png" alt=""><span>Teaching Practice<small>Professional reference</small></span></a>
+        <a href="/books/first-steps/" data-title="First Steps in Maths · Junior Cycle" data-key="jc number algebra"><img src="/books/first-steps/cover.svg" alt=""><span>First Steps in Maths<small>Junior Cycle</small></span></a>
+        <a href="/books/science/" data-title="Well Connected Science · Junior Cycle" data-key="jc biology chemistry physics"><img src="/assets/home/science-book.png" alt=""><span>Well Connected Science<small>Junior Cycle</small></span></a>
       </div>
     </section>
   </div>
   <section class="wrap planning" id="curriculum" aria-labelledby="extra">
     <h2 id="extra">Teaching resources</h2>
     <nav aria-label="Teaching resources">
-      <a href="/past_papers_lc_maths_hl/?view=questions" data-key="question finder higher level skills">HL questions by topic</a>
+      <a href="/past_papers_lc_maths_hl/?view=questions" data-key="question finder higher level lc maths skills strand exam past papers">HL questions by topic</a>
       <a href="/pplcol/" data-key="ordinary level past papers marking schemes">OL papers &amp; solutions</a>
       <a href="/ft/" data-key="log tables formulae">Formulae &amp; Tables</a>
       <a href="/curriculum-planning.html">Curriculum &amp; planning</a>
@@ -256,7 +261,9 @@ dialog p{font-size:.86rem;color:var(--sub)}
 <dialog id="finder" aria-labelledby="search-title">
   <form method="dialog"><h2 id="search-title">Search resources</h2><button aria-label="Close search">×</button></form>
   <input id="query" type="search" aria-label="Search resources and apps" placeholder="Try algebra, HL, physics…" autocomplete="off" autofocus>
-  <p id="count" role="status"></p><div id="results"></div>
+  <p id="count" role="status"></p>
+  <input id="address" aria-label="Selected address" readonly hidden>
+  <div id="results"></div>
 </dialog>
 <script>
 (() => {
@@ -308,7 +315,40 @@ dialog p{font-size:.86rem;color:var(--sub)}
         [a.dataset.tags,a.dataset.topics,a.textContent].join(' '));
     }
   }
+  const address = get('address');
+  function copyButton(url,title) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = 'Copy link';
+    button.setAttribute('aria-label','Copy link to ' + title);
+    const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>';
+    button.innerHTML = icon;
+    button.onclick = async () => {
+      address.hidden = true;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (!button.isConnected) return;
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
+        const message = get('count');
+        const feedback = 'Link copied · ' + title;
+        message.textContent = feedback;
+        setTimeout(() => {
+          button.innerHTML = icon;
+          if (button.isConnected && message.textContent === feedback) message.textContent = message.dataset.total;
+        },1800);
+      } catch {
+        if (!button.isConnected || !dialog.open) return;
+        address.value = url;
+        address.hidden = false;
+        address.focus();
+        address.select();
+        get('count').textContent = 'Copy the selected address below.';
+      }
+    };
+    return button;
+  }
   function show() {
+    address.hidden = true;
     const filter = clean(query.value);
     const words = filter.split(' ').filter(Boolean);
     const items = [...index.values()].filter(item=>words.every(w=>item.match.includes(w)));
@@ -322,11 +362,14 @@ dialog p{font-size:.86rem;color:var(--sub)}
         small.textContent = category;
         link.append(small);
       }
-      return link;
+      const row = document.createElement('div');
+      row.className = 'match';
+      row.append(link,copyButton(url,title));
+      return row;
     });
     output.replaceChildren(...links);
     output.scrollTop = 0;
-    get('count').textContent = items.length ? items.length + (items.length === 1 ? ' result' : ' results') : 'No matches. Try a subject or a shorter phrase.';
+    get('count').textContent = get('count').dataset.total = items.length ? items.length + (items.length === 1 ? ' result' : ' results') : 'No matches. Try a subject or a shorter phrase.';
   }
   let loading;
   function openSearch() {
@@ -347,7 +390,11 @@ dialog p{font-size:.86rem;color:var(--sub)}
   output.addEventListener('keydown',e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      (e.key === 'ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling || query)?.focus();
+      const row = e.target.closest('.match');
+      if (!row) return;
+      const target = e.key === 'ArrowDown' ? row.nextElementSibling : row.previousElementSibling;
+      if (target) target.querySelector(e.target.matches('button') ? 'button' : 'a').focus();
+      else if (e.key === 'ArrowUp') query.focus();
     }
   });
   document.addEventListener('keydown',e=>{
