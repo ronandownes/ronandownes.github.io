@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Higher Level Maths · Past papers | Well Connected</title>
 <meta name="description" content="Find Leaving Certificate Higher Level Maths papers by year or search individual questions by skill and strand. Open the original question and the corresponding SEC solution.">
-<link rel="icon" href="/well-connected-mark.svg">
+<link rel="icon" href="/well-connected-mark.svg?v=2">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#172231;--blue:#194dab;--line:#dce2e8;--grey:#536273}
@@ -51,15 +51,15 @@ footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.88rem;col
 </head>
 <body>
 <header><nav aria-label="Resources">
-<a class="brand" href="/"><img src="/well-connected-mark.svg" width="30" height="30" alt="">Well Connected</a>
+<a class="brand" href="/"><img src="/well-connected-mark.svg?v=2" width="44" height="36" alt="">Well Connected</a>
 <a href="/lchlmaths/">HL outcomes</a><a href="/pplcol/">Ordinary Level</a><a href="/pastpapers/">All papers</a>
 </nav></header>
 <main>
 <p class="kicker">Leaving Certificate · Higher Level</p>
 <h1>Maths past papers</h1>
 <div class="links"><strong>2026 worked solutions</strong>
-<a href="https://github.com/ronandownes/higherlevelmathspapers/blob/main/2026/Paper-1-worked-solutions.md">Paper 1 ↗</a>
-<a href="https://github.com/ronandownes/higherlevelmathspapers/blob/main/2026/Paper-2-worked-solutions.md">Paper 2 ↗</a>
+<a href="worked/2026-P1.pdf">Paper 1</a>
+<a href="worked/2026-P2.pdf">Paper 2</a>
 </div>
 <section id="archive" hidden aria-label="Exam archive">
 <div class="tabs" role="group" aria-label="Browse papers">
@@ -122,11 +122,11 @@ footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.88rem;col
     if (!years.length) throw new Error('No papers');
     for (const year of years) {
       const row = make('div', '', 'row');
-      const scheme = docs[year + '-scheme'].url;
+      const scheme = new URL('papers/' + year + '-scheme.pdf',location.href);
       row.append(make('h3',year));
       fields.year.add(new Option(year,year));
       for (const paper of ['1','2']) {
-        const exam = docs[year + '-P' + paper].url;
+        const exam = new URL('papers/' + year + '-P' + paper + '.pdf',location.href);
         row.append(link('Paper ' + paper,exam,year));
         for (const q of questions[year + '-' + paper]) {
           const label = year + ' · P' + paper + ' · Q' + q.number;
@@ -142,7 +142,7 @@ footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.88rem;col
       const entry = make('article','','question');
       const desc = make('div'), actions = make('div','','actions');
       desc.append(make('small',q.strand),make('p',q.skill));
-      actions.append(link('Question',exam,label,q.exam[0]),link('Solution',scheme,label,q.model[0]));
+      actions.append(link('Question',exam,label,q.exam[0]),year==='2026' ? link('Solution',new URL('worked/2026-P'+paper+'.pdf',location.href),label,q.exam[0]) : link('Solution',scheme,label,q.model[0]));
       if (q.marks && q.marks[0] !== q.model[0]) actions.append(link('Marks',scheme,label,q.marks[0]));
       entry.append(make('h3',label),desc,actions);
       return entry;
