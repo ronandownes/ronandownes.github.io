@@ -174,7 +174,7 @@ footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.88rem;col
     for (const name of names) if (params.has(name)) fields[name].value = params.get(name);
     form.addEventListener('submit',e => e.preventDefault());
     form.addEventListener('input',()=>display(true));
-    form.addEventListener('reset',()=>queueMicrotask(()=>display(true)));
+    form.addEventListener('reset',()=>setTimeout(()=>display(true),0));
     el('byYear').onclick = () => display(false);
     el('bySkill').onclick = () => display(true);
     display(params.get('view') === 'questions' || names.some(name => params.has(name)));
