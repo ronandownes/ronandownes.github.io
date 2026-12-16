@@ -161,3 +161,33 @@ new ResizeObserver(()=>{
   previousWidth=reader.clientWidth;
   fitMaths();
 }).observe(reader);
+
+// The page view uses the original pagination and supplies the corresponding TeX.
+{
+  const original = document.createElement('a');
+  original.textContent = 'Original pages & TeX';
+  original.style.color = 'var(--green)';
+  const file = location.pathname.split('/').pop();
+  const chapter = parseInt(file,10);
+  const start = [1,24,42,58,67,82,92,110,117,136,162,175,189,197,203][chapter-1];
+  const initial = file==='answers.html' ? 221 : file==='preface.html' ? -3 :
+    file==='edition.html' ? -6 : start || 1;
+  const markers = Array.from(document.querySelectorAll('article [id]')).filter(node=>/^[se]\d+$/.test(node.id));
+  function matchPage() {
+    const target = location.hash.match(/^#([se]\d+)/);
+    let id = target && target[1];
+    if (scrollY>0 && (!id || !$(id) || $(id).getBoundingClientRect().bottom<0 ||
+                     $(id).getBoundingClientRect().top>innerHeight)) {
+      const current = markers.filter(node=>node.getBoundingClientRect().top<115).at(-1);
+      id = current?.id;
+    }
+    const key = id ? id.replace(/^s/,'t').replace(/^e/,file==='answers.html'?'a':'e') : 'p'+initial;
+    original.href = 'pages/#'+key;
+  }
+  menu.querySelector('.kicker').after(original);
+  matchPage();
+  window.addEventListener('hashchange',matchPage);
+  original.addEventListener('pointerenter',matchPage);
+  original.addEventListener('focus',matchPage);
+  original.addEventListener('click',matchPage);
+}

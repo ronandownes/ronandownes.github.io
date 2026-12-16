@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The First Steps in Algebra · G. A. Wentworth</title>
+<meta name="description" content="Read G. A. Wentworth’s The First Steps in Algebra (1904). Search the book or jump straight to any of its 81 exercises and answers.">
+<link rel="icon" href="/well-connected-mark.svg">
+<link rel="stylesheet" href="reader.css">
+<script src="reader.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><a href="/books/" aria-label="Well Connected books"><img src="/well-connected-mark.svg" width="27" height="27" alt=""></a>
+    <h1><a href="../">The First Steps in Algebra</a></h1><span>G. A. Wentworth · 1904</span>
+  </div>
+  <div class="tools">
+    <button id="contents" aria-controls="side" aria-expanded="true" title="Contents and search"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Contents</span></button>
+    <div class="paging">
+      <button id="prev" title="Previous page (←)" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <form id="jump"><label for="num">Page</label><input id="num" autocomplete="off" inputmode="numeric" value="1" size="3" maxlength="3" aria-label="Go to printed page"><span>/ 253</span></form>
+      <button id="next" title="Next page (→)" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="right">
+      <a id="textView" href="../01.html" title="Read as continuous text">Text</a>
+      <button id="tex" title="View the original TeX text">TeX</button>
+      <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="layout">
+  <aside id="side" aria-label="Find a page">
+    <div class="filter">
+      <input id="q" type="search" placeholder="Search the book" aria-label="Search the whole book" autocomplete="off" spellcheck="false">
+      <nav aria-label="Browse by"><button data-tab="chapters" aria-pressed="true">Chapters</button><button data-tab="topics" aria-pressed="false">Topics</button><button data-tab="exercises" aria-pressed="false">Exercises</button></nav>
+    </div>
+    <div id="list"></div>
+    <div class="origin"><a href="https://www.gutenberg.org/ebooks/36670">Project Gutenberg · 36670 ↗</a><a href="#p254">Licence</a></div>
+  </aside>
+  <main id="viewer" tabindex="-1">
+    <div id="bar"><span id="context" aria-live="polite"></span><div id="pairs"></div></div>
+    <div id="paper" aria-label="Book page"><div class="status">Opening the book…</div></div>
+    <div class="bottom"><button id="previousPage">← Previous</button><span id="pageLabel"></span><button id="nextPage">Next →</button></div>
+    <noscript><a href="https://www.gutenberg.org/ebooks/36670">Read the original edition on Project Gutenberg</a></noscript>
+  </main>
+</div>
+<dialog id="source" aria-labelledby="dialogTitle">
+  <div class="top"><h2 id="dialogTitle">Original TeX</h2><button id="closeSource" aria-label="Close">✕</button></div>
+  <div class="sTools"><select id="part" aria-label="Select part of the TeX source"></select><button id="copy">Copy TeX</button></div>
+  <pre id="code" tabindex="0"></pre>
+</dialog>
+</body>
+</html>
