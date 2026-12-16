@@ -4,50 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Higher Level Maths · Past papers | Well Connected</title>
-<meta name="description" content="Find Leaving Certificate Higher Level Maths papers by year or search individual questions by skill and strand. Open the original question and the corresponding SEC solution.">
+<meta name="description" content="Leaving Certificate Higher Level Mathematics, 2014–2026. Find a question by syllabus section, print a booklet or open the worked paper and SEC scheme.">
 <link rel="icon" href="/well-connected-mark.svg?v=2">
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:light;--ink:#172231;--blue:#194dab;--line:#dce2e8;--grey:#536273}
-body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header{border-bottom:1px solid var(--line)}
-nav,main,footer{max-width:1100px;width:92%;margin:auto}
-nav,footer,.links,.tabs,.fields,.summary{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
-nav{min-height:74px;padding:12px 0;font-size:.92rem}
-a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bccbe1}
-a:hover{text-decoration-color:currentColor}
-.brand{display:inline-flex;gap:11px;align-items:center;margin-right:auto;font-size:1.13rem;letter-spacing:-.03em;color:inherit;text-decoration:none;font-weight:720}
-:focus-visible{outline:3px solid #3372e2;outline-offset:3px}
-main{padding:36px 0}
-.kicker{margin:0;color:var(--blue);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:730}
-h1{font:500 clamp(2.1rem,5vw,3.8rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.2em 0 .45em}
-h2{font-size:1.15rem;margin:0}
-.links{margin-bottom:26px;font-size:.95rem;gap:5px 15px}
-.tabs{gap:26px;border-bottom:1px solid #b6c1ce}
-button,input,select{color:inherit;font:inherit;background:white}
-button{border:none;cursor:pointer}
-.tabs button{font-weight:650;padding:12px 1px;border-bottom:3px solid transparent;color:var(--grey)}
-.tabs button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
-.fields{background:#f0f5fc;padding:18px;gap:12px}
-.fields label{flex:1;min-width:106px;font-size:.82rem;font-weight:650}
-.fields label:first-child{flex:2;min-width:195px}
-.fields label:nth-child(2){flex:1.7;min-width:232px}
-input,select{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #aebccd;border-radius:5px;font-weight:400;font-size:1rem;height:44px}
-.summary{font-size:.92rem;justify-content:space-between;margin:9px 0}
-.summary button{color:var(--blue);padding:10px 0}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr 1fr;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);gap:10px}
-.row:hover{background:#f7f9fc}
-.row a,.question a{padding:5px 0;font-size:.94rem}
-.question{display:grid;grid-template-columns:155px 1fr auto;align-items:center;gap:8px 18px;padding:16px 3px;border-top:1px solid var(--line)}
-.question h3,.row h3{margin:0;font-size:1rem}
-.question p{margin:0;max-width:62ch}
-.question small{display:block;color:var(--grey);margin-bottom:3px}
-.actions{display:flex;gap:16px;flex-wrap:wrap}
-footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.88rem;color:var(--grey)}
-[hidden]{display:none!important}
-@media(max-width:800px){.question{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr 1fr}.row a:nth-last-child(2){grid-column:span 2}.fields label:nth-child(-n+2){flex-basis:100%}.row a{padding:7px 0}.brand{flex-basis:100%}main{padding:24px 0}.actions a{padding:9px 0}}
-@media(max-width:460px){.row{gap:0 10px}.row a{font-size:.88rem}.fields{padding:12px}.links{column-gap:13px}.links strong{width:100%}nav{gap:8px 18px}.tabs{gap:18px}}
-</style>
+<link rel="stylesheet" href="archive.css">
+<script defer src="archive.js"></script>
 </head>
 <body>
 <header><nav aria-label="Resources">
@@ -55,141 +15,50 @@ footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.88rem;col
 <a href="/lchlmaths/">HL outcomes</a><a href="/pplcol/">Ordinary Level</a><a href="/pastpapers/">All papers</a>
 </nav></header>
 <main>
-<p class="kicker">Leaving Certificate · Higher Level</p>
-<h1>Maths past papers</h1>
-<div class="links"><strong>2026 worked solutions</strong>
-<a href="worked/2026-P1.pdf">Paper 1</a>
-<a href="worked/2026-P2.pdf">Paper 2</a>
+<h1>Leaving Certificate Mathematics <span>Higher Level</span></h1>
+<div class="tabs" aria-label="Browse papers" role="navigation">
+<a href="./" id="yearsTab">By year</a>
+<a href="?view=questions" id="questionsTab">Find a question</a>
+<a href="?view=booklets" id="bookletsTab">Booklets</a>
 </div>
-<section id="archive" hidden aria-label="Exam archive">
-<div class="tabs" role="group" aria-label="Browse papers">
-<button id="byYear" aria-pressed="true" aria-controls="years">By year</button>
-<button id="bySkill" aria-pressed="false" aria-controls="skills">Find a question</button>
-</div>
-<div id="years"></div>
-<div id="skills" hidden>
+<section id="years" hidden aria-label="Papers by year">
+<div class="years-note"><span>2014–2026</span> <span class="key"><b>Blue working</b> <b class="green">Green marks</b></span></div>
+<div id="table"></div>
+</section>
+<section id="questions" hidden aria-label="Find a question">
 <form id="filters" role="search">
 <div class="fields">
-<label>Search by skill<input type="search" name="q" placeholder="e.g. complex roots" autocomplete="off"></label>
 <label>Strand<select name="strand"><option value="">All strands</option></select></label>
+<label>Section<select name="section"><option value="">All sections</option></select></label>
 <label>Year<select name="year"><option value="">All years</option></select></label>
 <label>Paper<select name="paper"><option value="">Both</option><option value="1">Paper 1</option><option value="2">Paper 2</option></select></label>
+<label>Search<input type="search" name="q" placeholder="e.g. binomial" autocomplete="off"></label>
 </div>
-<div class="summary"><span role="status" id="count"></span><button type="reset">Clear filters</button></div>
+<div id="scope" hidden></div>
+<div class="summary"><strong role="status" id="count"></strong><button type="reset">Clear filters</button></div>
 </form>
-<div id="matches"></div>
+<details id="builder">
+<summary>Make a booklet</summary>
+<div class="controls">
+<span id="selected"></span>
+<button id="all">Select all</button><button id="none">Clear selection</button>
+<label>Edition<select id="edition"><option value="papers">Questions</option><option value="worked">Worked solutions</option><option value="pair">Question then solution</option></select></label>
+<button id="build" class="primary">Create PDF</button>
 </div>
+<div id="progress" role="status"></div>
+</details>
+<div id="matches"></div>
 </section>
-<p id="message" role="status">Open the <a href="https://github.com/ronandownes/higherlevelmathspapers#readme">papers by year</a> or <a href="https://github.com/ronandownes/higherlevelmathspapers/blob/main/SKILLS.md">browse questions by strand</a>.</p>
+<section id="booklets" hidden aria-label="Topic booklets">
+<div class="years-note"><span>2014–2026</span> <span class="key"><b>Blue working</b> <b class="green">Green marks</b></span></div>
+<div id="topics"></div>
+</section>
+<p id="message" role="status">Open the <a href="papers/2026-P1.pdf">2026 Paper 1</a> or <a href="papers/2026-P2.pdf">Paper 2</a> PDF. <a href="https://github.com/ronandownes/higherlevelmathspapers">All years</a></p>
 </main>
 <footer>
-<span>State Examinations Commission papers and marking schemes</span>
-<a href="https://github.com/ronandownes/higherlevelmathspapers#readme">Sources and guides</a><a href="https://www.examinations.ie/exammaterialarchive/">SEC archive</a>
+<span>Examination papers and marking schemes © State Examinations Commission</span>
+<a href="https://github.com/ronandownes/higherlevelmathspapers/blob/main/SECTIONS.md">Section index</a>
+<a href="https://www.examinations.ie/exammaterialarchive/">SEC archive</a>
 </footer>
-<script>
-(() => {
-  'use strict';
-  // The existing papers repository owns the two indexes. Never transcribe them here.
-  const source = 'https://raw.githubusercontent.com/ronandownes/higherlevelmathspapers/main/data/';
-  const guides = 'https://github.com/ronandownes/higherlevelmathspapers/blob/main/guides/';
-  const el = id => document.getElementById(id);
-  const make = (tag, text, cls) => {
-    const node = document.createElement(tag);
-    if (text) node.textContent = text;
-    if (cls) node.className = cls;
-    return node;
-  };
-  function link(label, url, context, page) {
-    const a = make('a', label);
-    const target = new URL(url);
-    if (target.protocol !== 'https:') throw new Error('Invalid source URL');
-    if (Number.isInteger(page) && page > 0) target.hash = 'page=' + page;
-    a.href = target.href;
-    a.setAttribute('aria-label', label + ' · ' + context);
-    return a;
-  }
-  const clean = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–_]/g,' ').replace(/[’']/g,'');
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
-  async function get(name) {
-    const response = await fetch(source + name + '.json', {signal:controller.signal,referrerPolicy:'no-referrer'});
-    if (!response.ok) throw new Error('Index unavailable');
-    return response.json();
-  }
-  function show([docs, questions]) {
-    const years = [...new Set(Object.keys(questions).map(k => k.split('-')[0]).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
-    const rows = [], form = el('filters'), fields = form.elements;
-    if (!years.length) throw new Error('No papers');
-    for (const year of years) {
-      const row = make('div', '', 'row');
-      const scheme = new URL('papers/' + year + '-scheme.pdf',location.href);
-      row.append(make('h3',year));
-      fields.year.add(new Option(year,year));
-      for (const paper of ['1','2']) {
-        const exam = new URL('papers/' + year + '-P' + paper + '.pdf',location.href);
-        row.append(link('Paper ' + paper,exam,year));
-        for (const q of questions[year + '-' + paper]) {
-          const label = year + ' · P' + paper + ' · Q' + q.number;
-          const text = clean([label, 'paper ' + paper, q.strand, q.skill].join(' '));
-          rows.push({year,paper,label,text,exam,scheme,q});
-        }
-      }
-      row.append(link('Marking scheme',scheme,year),link('Guide ↗',guides + year + '.md',year));
-      el('years').append(row);
-    }
-    for (const strand of [...new Set(rows.map(r => r.q.strand))].sort()) fields.strand.add(new Option(strand,strand));
-    function result({label,exam,scheme,q}) {
-      const entry = make('article','','question');
-      const desc = make('div'), actions = make('div','','actions');
-      desc.append(make('small',q.strand),make('p',q.skill));
-      actions.append(link('Question',exam,label,q.exam[0]),year==='2026' ? link('Solution',new URL('worked/2026-P'+paper+'.pdf',location.href),label,q.exam[0]) : link('Solution',scheme,label,q.model[0]));
-      if (q.marks && q.marks[0] !== q.model[0]) actions.append(link('Marks',scheme,label,q.marks[0]));
-      entry.append(make('h3',label),desc,actions);
-      return entry;
-    }
-    const names = ['q','strand','year','paper'];
-    function render() {
-      const terms = clean(fields.q.value).trim().split(/\s+/);
-      const selected = rows.filter(r => (!fields.year.value || fields.year.value === r.year)
-        && (!fields.paper.value || fields.paper.value === r.paper)
-        && (!fields.strand.value || fields.strand.value === r.q.strand)
-        && terms.every(term => r.text.includes(term)));
-      el('count').textContent = selected.length === 0 ? 'No matching questions' : selected.length + (selected.length === 1 ? ' question' : ' questions');
-      el('matches').replaceChildren(...selected.map(result));
-    }
-    function display(skillMode) {
-      el('byYear').setAttribute('aria-pressed',String(!skillMode));
-      el('bySkill').setAttribute('aria-pressed',String(skillMode));
-      el('years').hidden = skillMode;
-      el('skills').hidden = !skillMode;
-      const params = new URLSearchParams();
-      if (skillMode) {
-        params.set('view','questions');
-        for (const name of names) if (fields[name].value) params.set(name,fields[name].value);
-        render();
-      }
-      history.replaceState(null,'',location.pathname + (skillMode ? '?' + params : ''));
-    }
-    const params = new URLSearchParams(location.search);
-    for (const name of names) if (params.has(name)) fields[name].value = params.get(name);
-    form.addEventListener('submit',e => e.preventDefault());
-    form.addEventListener('input',()=>display(true));
-    form.addEventListener('reset',()=>setTimeout(()=>display(true),0));
-    el('byYear').onclick = () => display(false);
-    el('bySkill').onclick = () => display(true);
-    display(params.get('view') === 'questions' || names.some(name => params.has(name)));
-    el('archive').hidden = false;
-    el('message').hidden = true;
-  }
-  el('message').prepend('Loading the index… ');
-  getIndexes();
-  async function getIndexes() {
-    try { show(await Promise.all([get('sources'),get('questions')])); }
-    catch {
-      el('message').firstChild.textContent = 'The interactive index is unavailable. ';
-    } finally { clearTimeout(timeout); }
-  }
-})();
-</script>
 </body>
 </html>
