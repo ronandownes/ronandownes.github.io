@@ -24,7 +24,7 @@ button{cursor:pointer;background:none;border:0}
 .mast{gap:clamp(20px,4vw,70px);min-height:78px}
 .brand{font-size:1.28rem;font-weight:720;letter-spacing:-.045em;gap:12px;white-space:nowrap;margin-right:auto}
 .brand:hover{text-decoration:none;color:var(--ink)}
-.mast nav{gap:clamp(16px,2.4vw,38px);font-size:.96rem;font-weight:540}
+.mast nav{gap:clamp(15px,2vw,32px);white-space:nowrap;font-size:.96rem;font-weight:540}
 .mast nav a{padding:10px 0}
 .search{border:1px solid #ccd5de;gap:10px;padding:8px 11px;font-size:.95rem;color:var(--sub);border-radius:8px}
 .search svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
@@ -99,7 +99,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
   .wrap{width:93%}.mast{gap:24px}.primary{gap:8px}.primary a{font-size:.89rem;gap:8px;padding:8px 12px}.shelves{gap:30px}
   .booklist a{gap:12px}.examples{column-gap:14px}.search kbd{display:none}.intro{padding-block:27px}
 }
-@media(max-width:920px){
+@media(max-width:1010px){
   .mast{flex-wrap:wrap;gap:5px;padding:14px 0 4px}.mast nav{order:3;flex-basis:100%;justify-content:space-between}
   .lead{grid-template-columns:60% 40%}.plot>span{bottom:4%}.primary .plain{padding:5px}.primary a span{display:none}.worked{gap:12px;font-size:.85rem}
   .shelves{grid-template-columns:1fr 1fr}.shelves section:last-child{grid-column:1/-1}
@@ -136,6 +136,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
   <a href="/" class="brand"><img src="/well-connected-mark.svg" width="35" height="35" alt="">Well Connected</a>
   <nav aria-label="Collections">
     <a href="/learning-outcomes/">Learning outcomes</a><a href="/apps/">Apps</a><a href="/books/">Books</a>
+    <a href="/calculator/compare/#both" data-key="scientific calculator maths compare shift menu">Calculator</a>
     <a href="/pastpapers/">Past papers</a><a href="/gallery/">Gallery</a>
   </nav>
   <button type="button" class="search" id="open" aria-label="Search" aria-keyshortcuts="/" aria-haspopup="dialog" hidden>
@@ -149,7 +150,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
       <div class="intro">
         <h1 id="hl">Leaving Cert Maths</h1>
         <div class="primary">
-          <a class="solid" href="/learning-outcomes/?subject=lc-maths" data-title="Leaving Cert Maths · OL &amp; HL · Learning outcomes" data-key="lc ol hl ordinary level higher level lcolmaths lchlmaths">Learning outcomes · OL &amp; HL <span aria-hidden="true">→</span></a>
+          <a class="solid" href="/learning-outcomes/?subject=lc-maths" data-title="Leaving Cert Maths · OL &amp; HL · Learning outcomes" data-key="lc ol hl ordinary level higher level lcmaths lcolmaths lchlmaths">Learning outcomes · OL &amp; HL <span aria-hidden="true">→</span></a>
           <a href="/past_papers_lc_maths_hl/" data-title="Higher Level Maths · Past papers" data-key="lc hl marking schemes past_papers_lc_maths_hl">HL papers <span aria-hidden="true">→</span></a>
           <a class="plain" href="/maths-book-pretext/part-hl.html" data-title="Higher Level Maths · Book" data-key="lc hl">HL book <span aria-hidden="true">→</span></a>
         </div>
@@ -190,9 +191,9 @@ dialog p{font-size:.86rem;color:var(--sub)}
     <section id="learning-outcomes">
       <h2><a href="/learning-outcomes/">Learning outcomes <span aria-hidden="true">→</span></a></h2>
       <div class="outcomes">
-        <a href="/learning-outcomes/?subject=lc-maths" data-key="lc ol hl ordinary level higher level lcolmaths lchlmaths"><strong>Leaving Cert Maths</strong> <span>OL &amp; HL</span></a>
+        <a href="/learning-outcomes/?subject=lc-maths" data-key="lc ol hl ordinary level higher level lcmaths lcolmaths lchlmaths"><strong>Leaving Cert Maths</strong> <span>OL &amp; HL</span></a>
         <a href="/learning-outcomes/?subject=jc-maths" data-key="jc jcmaths junior cert"><strong>Junior Cycle Maths</strong></a>
-        <a href="/lcamaths/" data-key="applied lca maths"><strong>Mathematical Applications</strong> <span>LCA</span></a>
+        <a href="/learning-outcomes/?subject=lca-maths" data-key="applied lca maths lcamaths"><strong>Mathematical Applications</strong> <span>LCA</span></a>
         <a href="/science-book-pretext/specification/" data-key="jc jcscience"><strong>Science</strong> <span>Junior Cycle</span></a>
         <a href="/lophysics/" data-key="lc physics"><strong>Physics</strong> <span>Leaving Cert</span></a>
       </div>
@@ -207,6 +208,8 @@ dialog p{font-size:.86rem;color:var(--sub)}
         <div class="examples">
           <a href="/apps/algebra/equation-gestures/" data-key="algebra swipe concept builder solve balance">Linear equations</a>
           <a href="/apps/number/dot-match/?set=3d" data-key="dot match 3d factors">Cubes and cuboids</a>
+          <a href="/apps/lc_statistics_probability/normal_distribution/" data-key="bell curve statistics probability z-score z table inverse lookup negative p-value">Normal distribution</a>
+          <a href="/apps/lc_statistics_probability/" data-key="lc maths probability statistics practice">Statistics &amp; probability</a>
           <a href="/apps/apps/complex-numbers/" data-key="complex numbers">Argand diagram</a>
           <a href="/apps/apps/probability/two-way-tables/" data-key="conditional probability">Two-way tables</a>
         </div>
