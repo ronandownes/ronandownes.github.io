@@ -39,6 +39,7 @@ h1{font:500 clamp(2.4rem,5.05vw,4.25rem)/1.07 Georgia,"Times New Roman",serif;le
 .intro h1{margin-bottom:8px}
 .programmes{margin:0 0 1.35rem;font-size:clamp(1rem,1.52vw,1.22rem);color:var(--sub)}
 .primary{gap:12px;flex-wrap:wrap}
+.primary .shortcuts{display:flex;flex-wrap:wrap;gap:inherit}
 .primary a{min-height:47px;font-weight:620;font-size:.95rem;gap:14px;border:1px solid #b9cade;padding:8px 17px;border-radius:7px;background:white;justify-content:center}
 .primary .solid{color:white;background:var(--blue);border-color:var(--blue)}
 .primary .plain{background:none;border-color:transparent;padding-inline:8px;color:var(--blue)}
@@ -172,7 +173,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
   .examples a,.planning a{padding-block:10px}.collection{padding:18px 0}.examples{margin-top:6px}
 }
 @media(max-width:410px){
-  .primary .solid{flex-basis:100%}.primary a:not(.solid){flex:1}
+  .primary>a,.primary .shortcuts{flex-basis:100%}.primary .shortcuts a{flex:1}
   .mast nav{column-gap:13px;font-size:.8rem}.primary a{padding-inline:7px;font-size:.81rem}.primary .plain{padding-inline:0}.worked{gap:0 10px;font-size:.78rem}.outcomes a{font-size:.94rem}
 }
 @media print{.search,footer,dialog{display:none!important}.shelves{display:block}section{break-inside:avoid}.shelves section{margin-top:20px}}
@@ -201,7 +202,10 @@ dialog p{font-size:.86rem;color:var(--sub)}
         <div class="primary">
           <a class="solid" href="/maths-book-pretext/mathematics-book.html" data-title="First Steps in Maths · Open the online book" data-key="maths textbook junior cycle transition year leaving certificate jc ty lc fl ol hl lca l2lp l1lp">Open the online book <span aria-hidden="true">→</span></a>
           <a href="/learning-outcomes/" data-title="Learning outcomes · Junior Cycle and Leaving Certificate" data-key="maths strands 1–10 jc lc">Learning outcomes <span aria-hidden="true">→</span></a>
-          <a class="plain" href="/pastpapers/">Past papers <span aria-hidden="true">→</span></a>
+          <div class="shortcuts">
+            <a class="plain" href="/pastpapers/">Past papers <span aria-hidden="true">→</span></a>
+            <a class="plain" href="/gallery/">Maths gallery <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="quick">
           <a class="tables" href="/ft/" data-key="ft log tables formulae and tables statistical tables">
