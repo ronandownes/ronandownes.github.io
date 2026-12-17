@@ -32,7 +32,16 @@ button{cursor:pointer;background:none;border:0}
 .search:hover{border-color:var(--blue);color:var(--blue)}
 .feature{background:var(--pale);border-block:1px solid #dfe9f3}
 .lead{display:grid;grid-template-columns:55% 45%;align-items:center}
-.intro{padding:36px 0}
+.intro{padding:24px 0 28px}
+.welcome summary{display:flex;align-items:center;gap:.55em;width:fit-content;max-width:100%;min-height:44px;cursor:pointer;list-style:none;font:italic clamp(1.15rem,1.8vw,1.4rem)/1.35 Georgia,"Times New Roman",serif;color:#304969}
+.welcome summary::-webkit-details-marker{display:none}
+.welcome summary span{display:inline-block}
+.welcome summary::after{content:"";flex:none;width:.34em;height:.34em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1em) rotate(45deg)}
+.welcome[open] summary::after{transform:translateY(.1em) rotate(225deg)}
+.welcome summary:hover{color:var(--blue)}
+.welcome .note{max-width:55ch;line-height:1.55;border-bottom:1px solid #becfe2;padding-bottom:1em;margin:6px 0 22px}
+.note p{margin:0 0 .75em}
+.note p:last-child{margin:0;font:italic 1.2rem Georgia,"Times New Roman",serif}
 .learn{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-weight:620;margin-top:16px;padding:4px 0}
 .learn span{font-size:1.15rem;font-weight:450}
 h1{font:500 clamp(2.4rem,5.05vw,4.25rem)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.046em;margin:10px 0 23px;color:#10243e}
@@ -146,7 +155,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
 #results small{display:block;color:var(--sub);font-weight:400}
 @media(max-width:1100px){
   .wrap{width:93%}.mast{gap:24px}.primary{gap:8px}.primary a{font-size:.89rem;gap:8px;padding:8px 12px}.shelves{gap:30px}
-  .booklist a{gap:12px}.examples{column-gap:14px}.search kbd{display:none}.intro{padding-block:27px}
+  .booklist a{gap:12px}.examples{column-gap:14px}.search kbd{display:none}.intro{padding-block:18px 24px}
 }
 @media(max-width:1010px){
   .mast{flex-wrap:wrap;gap:5px;padding:14px 0 4px}.mast nav{order:3;flex-basis:100%;justify-content:space-between}
@@ -156,7 +165,7 @@ dialog p{font-size:.86rem;color:var(--sub)}
 }
 @media(max-width:760px){
   .wrap{width:91%}.lead{display:block;position:relative}.plot{height:min(56vw,290px);max-width:560px;margin:0 auto}h1{font-size:clamp(2rem,8.45vw,3.15rem)}
-  .primary a{padding:7px 12px}.intro{padding:26px 0 22px}.primary .plain{padding-inline:7px}
+  .primary a{padding:7px 12px}.intro{padding:14px 0 22px}.primary .plain{padding-inline:7px}
   .shelves{gap:25px}h2{font-size:1.2rem}.outcomes a{font-size:.9rem}.outcomes span{font-size:.81rem}
 }
 @media(max-width:650px){
@@ -197,6 +206,17 @@ dialog p{font-size:.86rem;color:var(--sub)}
   <section class="feature" aria-labelledby="hl">
     <div class="wrap lead">
       <div class="intro">
+        <details class="welcome">
+          <summary><span><span>You learn to learn.</span> <span>I learn to teach.</span></span></summary>
+          <div class="note">
+            <p>It’s hard to get excited about maths if you’ve never had the chance to see the beauty in it. I think you’ll see it. And I think you can do it.</p>
+            <p>I’ll ask just one thing of you. <strong>Lean in.</strong></p>
+            <p>Keep an open mind. Try an idea of your own. Every now and then, ask yourself, <em>“What can I see now that I couldn’t see before?”</em></p>
+            <p>And if you see something I’ve missed, show me. That’s how I learn to teach.</p>
+            <p>Whether we have a month, six months or a year together, don’t decide today how far you can go. Let’s find out.</p>
+            <p>Ronan</p>
+          </div>
+        </details>
         <h1 id="hl">First Steps in Maths</h1>
         <p class="programmes">All Irish School Maths Programmes</p>
         <div class="primary">
