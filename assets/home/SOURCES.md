@@ -4,7 +4,7 @@ The home page is a visual directory. Each cover or icon is a direct link to its 
 
 ## Ronan Downes's books
 
-- Maths and Teaching Practice use their existing public book-cover images.
+- Maths uses its existing public book-cover image.
 - Physics uses its existing public cover image.
 - `science-book.png` is the supplied Well Connected Science cover. The Science tile opens the supplied 2 December 2026 PDF at its contents page. This is a PDF link; it does not represent a published `sciencebook` web reader.
 
