@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 46" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 49" role="img" aria-labelledby="title">
   <title id="title">Well Connected</title>
-  <path d="M7 7V39M49 7V39M7 7L49 39M49 7L7 39" fill="none" stroke="#858585" stroke-width="2.5"/>
-  <circle cx="7" cy="7" r="6.5" fill="#E63329"/>
-  <circle cx="49" cy="7" r="6.5" fill="#3FAE49"/>
-  <circle cx="7" cy="39" r="6.5" fill="#2D7DD2"/>
-  <circle cx="49" cy="39" r="6.5" fill="#1A1A1A"/>
-  <circle cx="28" cy="23" r="6.5" fill="#858585"/>
+  <path d="M8 8V41M52 8V41M8 8L52 41M52 8L8 41" fill="none" stroke="#858585" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="8" cy="8" r="7" fill="#E63329"/>
+  <circle cx="52" cy="8" r="7" fill="#3FAE49"/>
+  <circle cx="8" cy="41" r="7" fill="#2D7DD2"/>
+  <circle cx="52" cy="41" r="7" fill="#1A1A1A"/>
+  <circle cx="30" cy="24.5" r="6.4" fill="#858585"/>
 </svg>
