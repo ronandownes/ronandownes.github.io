@@ -26,21 +26,81 @@ function init({questions:rows,sections}) {
   const years=[...new Set(rows.map(r=>r.year))];
   const strands=[...new Set(rows.map(r=>r.strand))].sort();
   for(const s of strands) f.strand.add(new Option(s,s));
-  const top=make('div',null,'row tablehead');
-  for(const t of ['Year','Paper 1','Paper 2','SEC','']) top.append(make('span',t));
-  el('table').append(top);
-  for(const year of years){
-    f.year.add(new Option(year,year));
-    const r=make('div',null,'row');
-    r.append(make('h3',year));
-    for(const paper of ['1','2']){
-      const group=make('div'), context=year+' · Paper '+paper;
-      group.setAttribute('aria-label','Paper '+paper);
-      group.append(link('Questions',file({year,paper},'papers'),context),link('Solutions',file({year,paper},'worked'),context));
-      r.append(group);
+  for(const year of years) f.year.add(new Option(year,year));
+  const table=el('table'), columns=make('div',null,'paper-columns'), searchYear=make('input');
+  searchYear.type='search'; searchYear.inputMode='numeric'; searchYear.placeholder='Find year…'; searchYear.setAttribute('aria-label','Find examination year');
+  searchYear.className='year-search';
+  const infoBar=make('div',null,'paper-toolbar'), countYears=make('span',null,'paper-count');
+  countYears.setAttribute('role','status');
+  infoBar.append(countYears,searchYear);
+  const papers=[];
+  for(const paper of ['1','2']){
+    const col=make('section',null,'paper-column'), heading=make('h2','Paper '+paper), list=make('div',null,'paper-list');
+    heading.append(make('small','Leaving Cert Higher Level'));
+    for(const year of years){
+      const ctx=year+' · Paper '+paper, original=file({year,paper},'papers'), card=make('article',null,'paper-card');
+      card.dataset.year=year;
+      const thumb=link('',original,ctx,'paper-thumb'), fallback=make('span',null,'paper-fallback'), canvas=make('canvas');
+      thumb.setAttribute('aria-label','Open original '+ctx);
+      thumb.dataset.pdf=original;
+      fallback.append(make('b',year),make('span','Paper '+paper),make('span','PDF'));
+      canvas.setAttribute('aria-hidden','true');
+      thumb.append(fallback,canvas);
+      const details=make('div',null,'paper-details'), yearLink=link(year,original,ctx,'paper-year'), actions=make('div',null,'paper-actions');
+      actions.append(link('Original',original,ctx),link('Solutions',file({year,paper},'worked'),ctx,'solution'),link('Marking scheme',scheme(year),ctx,'green'),link('Questions by topic',url({year,paper}),ctx));
+      for(const a of [thumb,yearLink,...actions.querySelectorAll('a')]){if(!a.href.includes('?view=questions')){a.target='_blank';a.rel='noopener'}}
+      details.append(yearLink,actions);card.append(thumb,details);list.append(card);papers.push(card);
     }
-    r.append(link('Marking scheme',scheme(year),year,'green'),link('Find a question',url({year}),year,'guide'));
-    el('table').append(r);
+    col.append(heading,list);columns.append(col);
+  }
+  table.replaceChildren(infoBar,columns);
+  function filterYears(){
+    const value=searchYear.value.trim();let n=0;
+    for(const card of papers){card.hidden=!!value&&!card.dataset.year.includes(value);if(!card.hidden)n++}
+    countYears.textContent=n?n+' original papers · Newest first':'No matching papers';
+  }
+  searchYear.addEventListener('input',filterYears);filterYears();
+  const yearStyles=make('style');
+  yearStyles.textContent=`
+    #years{background:#f4f7f7;padding:0 12px 15px;border-radius:8px}
+    #years .years-note{padding:10px 0 0;margin:12px 0 5px}
+    .paper-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 10px}
+    .paper-count{color:#607277;font-size:13px}
+    .paper-toolbar .year-search{max-width:145px;margin:0;font:inherit;min-height:40px}
+    .paper-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .paper-column{min-width:0}.paper-column h2{position:sticky;top:0;z-index:3;font-size:18px;margin:0 0 8px;padding:11px 8px;background:#f4f7f7;border-bottom:2px solid #31545b}
+    .paper-column h2 small{display:block;color:#607277;font-size:12px;font-weight:400}
+    .paper-list{display:flex;flex-direction:column;gap:8px}
+    .paper-card{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;min-height:112px;align-items:center;background:white;border:1px solid #dce4e4;border-radius:8px;padding:9px;min-width:0}
+    .paper-card:hover{border-color:#aabdc1}
+    .paper-thumb{display:flex;align-items:center;justify-content:center;position:relative;width:68px;height:92px;background:#eef2f4;border:1px solid #c9d4d8;border-radius:3px;box-shadow:0 1px 3px #142b3115;text-decoration:none}
+    .paper-thumb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;background:#fff;border-radius:2px}
+    .paper-thumb.ready canvas{opacity:1}.paper-thumb.ready .paper-fallback{visibility:hidden}
+    .paper-fallback{display:flex;flex-direction:column;text-align:center;gap:2px;font-size:10px;color:#52666e;font-weight:600}.paper-fallback b{font-size:15px}
+    .paper-details{min-width:0}.paper-year{font-size:22px;font-weight:750;color:#172a2c;text-decoration:none;line-height:1.15}
+    .paper-actions{display:flex;gap:4px 11px;flex-wrap:wrap;align-items:center;margin-top:6px}.paper-actions a{font-size:12px;line-height:1.3;min-height:30px;display:inline-flex;align-items:center}.paper-actions .solution{font-weight:650}
+    @media(max-width:600px){#years{padding:0 4px 10px}.paper-columns{gap:7px}.paper-column h2{font-size:16px;padding:9px 3px}.paper-column h2 small{font-size:10px}.paper-card{grid-template-columns:44px minmax(0,1fr);gap:6px;min-height:104px;padding:6px}.paper-thumb{width:44px;height:62px}.paper-year{font-size:18px}.paper-actions{gap:0;flex-direction:column;align-items:flex-start;margin-top:1px}.paper-actions a{font-size:11px;min-height:27px}.paper-fallback{font-size:8px}.paper-fallback b{font-size:11px}}
+    @media(max-width:350px){.paper-card{grid-template-columns:1fr;justify-items:center;text-align:center}.paper-actions{align-items:center}.paper-thumb{width:50px;height:68px}}
+  `;
+  document.head.append(yearStyles);
+  if(!params.has('view')&&!['strand','section','year','paper','q'].some(n=>params.has(n))){
+    import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(pdfjs=>{
+      pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      if(!('IntersectionObserver' in window))return;
+      let running=0, queue=[];
+      async function cover(thumb){
+        let doc;
+        try{
+          doc=await pdfjs.getDocument({url:thumb.dataset.pdf,disableAutoFetch:true,disableStream:true,rangeChunkSize:65536}).promise;
+          const page=await doc.getPage(1),base=page.getViewport({scale:1}),v=page.getViewport({scale:250/base.width}),canvas=thumb.querySelector('canvas');
+          canvas.width=Math.ceil(v.width);canvas.height=Math.ceil(v.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;
+          thumb.classList.add('ready');
+        }catch(e){/* Original PDF link stays usable if cover preview is unavailable. */}finally{await doc?.destroy()}
+      }
+      function drain(){while(running<3&&queue.length){const thumb=queue.shift();running++;cover(thumb).finally(()=>{running--;drain()})}}
+      const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);queue.push(entry.target)}drain()},{rootMargin:'140px'});
+      table.querySelectorAll('.paper-thumb').forEach(t=>observer.observe(t));
+    }).catch(()=>{});
   }
   for(const [stem,title,name] of [['1','Statistics and Probability','statistics'],['4','Algebra','algebra']]){
     const panel=make('div',null,'topic'),links=make('div',null,'booklinks');
